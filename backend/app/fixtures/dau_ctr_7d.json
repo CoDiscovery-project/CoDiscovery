@@ -1,0 +1,5745 @@
+{
+  "query": "Last 7 days DAU and CTR by platform.",
+  "source_run": "synthetic-dau-ctr-7d",
+  "preinjection": {
+    "injected": [
+      {
+        "id": "k_ctr",
+        "kind": "metric_def",
+        "title": "CTR",
+        "content": "Click-through rate = clicks / impressions",
+        "origin": "retrieval",
+        "routes": [
+          "pair",
+          "retrieval"
+        ],
+        "asset_ids": [
+          "dws.ad_ctr_m"
+        ],
+        "terms": [
+          "CTR"
+        ],
+        "relevance": 1.0,
+        "token_cost": 11,
+        "source_pair_id": "seed_6",
+        "source_uri": "",
+        "consistency": "none"
+      },
+      {
+        "id": "k_dau_meta",
+        "kind": "asset_meta",
+        "title": "app.user_active_d metadata",
+        "content": "Daily partition dt, grain = day, certified app-layer table",
+        "origin": "retrieval",
+        "routes": [
+          "pair",
+          "retrieval"
+        ],
+        "asset_ids": [
+          "app.user_active_d"
+        ],
+        "terms": [
+          "DAU"
+        ],
+        "relevance": 1.0,
+        "token_cost": 15,
+        "source_pair_id": "seed_1",
+        "source_uri": "",
+        "consistency": "none"
+      },
+      {
+        "id": "k_dau",
+        "kind": "metric_def",
+        "title": "DAU",
+        "content": "Daily active users, deduplicated by user_id; caliber = any app launch that day",
+        "origin": "retrieval",
+        "routes": [
+          "pair",
+          "retrieval"
+        ],
+        "asset_ids": [
+          "app.user_active_d",
+          "dws.user_active_d",
+          "dws.user_active_m"
+        ],
+        "terms": [
+          "DAU"
+        ],
+        "relevance": 1.0,
+        "token_cost": 20,
+        "source_pair_id": "seed_1",
+        "source_uri": "",
+        "consistency": "none"
+      },
+      {
+        "id": "k_ctr_meta",
+        "kind": "asset_meta",
+        "title": "Monthly CTR archive",
+        "content": "Frequently cited in executive reports; only calendar-month totals are retained",
+        "origin": "retrieval",
+        "routes": [
+          "retrieval"
+        ],
+        "asset_ids": [
+          "dws.ad_ctr_m"
+        ],
+        "terms": [
+          "CTR"
+        ],
+        "relevance": 1.0,
+        "token_cost": 20,
+        "source_pair_id": null,
+        "source_uri": "",
+        "consistency": "none"
+      },
+      {
+        "id": "k_edau",
+        "kind": "metric_def",
+        "title": "eDAU",
+        "content": "Valid daily active users: DAU after removing cheating devices; caliber = eDAU",
+        "origin": "retrieval",
+        "routes": [
+          "retrieval"
+        ],
+        "asset_ids": [
+          "dws.user_active_valid_d"
+        ],
+        "terms": [
+          "EDAU"
+        ],
+        "relevance": 0.75,
+        "token_cost": 20,
+        "source_pair_id": null,
+        "source_uri": "",
+        "consistency": "none"
+      },
+      {
+        "id": "pair:seed_6",
+        "kind": "pair",
+        "title": "Last calendar month CTR by platform",
+        "content": "Earlier query \"Last calendar month CTR by platform\" selected dws.ad_ctr_m (metrics=['CTR']; grain=month; time_range=last_calendar_month)",
+        "origin": "pair",
+        "routes": [
+          "pair"
+        ],
+        "asset_ids": [
+          "dws.ad_ctr_m"
+        ],
+        "terms": [
+          "MONTH",
+          "CTR",
+          "PLATFORM"
+        ],
+        "relevance": 0.6667,
+        "token_cost": 40,
+        "source_pair_id": "seed_6",
+        "source_uri": "",
+        "consistency": "none"
+      },
+      {
+        "id": "k_ctr_daily_history",
+        "kind": "asset_meta",
+        "title": "dws.ad_ctr_d metadata",
+        "content": "Daily partition dt, grain = day, ctr / cvr computed from the ad exposure log",
+        "origin": "pair",
+        "routes": [
+          "pair"
+        ],
+        "asset_ids": [
+          "dws.ad_ctr_d"
+        ],
+        "terms": [],
+        "relevance": 0.5714,
+        "token_cost": 25,
+        "source_pair_id": "seed_2",
+        "source_uri": "",
+        "consistency": "none"
+      },
+      {
+        "id": "pair:seed_2",
+        "kind": "pair",
+        "title": "Daily CTR and CVR by platform",
+        "content": "Earlier query \"Daily CTR and CVR by platform\" selected dws.ad_ctr_d (metrics=['CTR', 'CVR']; grain=day)",
+        "origin": "pair",
+        "routes": [
+          "pair"
+        ],
+        "asset_ids": [
+          "dws.ad_ctr_d"
+        ],
+        "terms": [
+          "DAILY",
+          "CTR",
+          "CVR",
+          "PLATFORM"
+        ],
+        "relevance": 0.5714,
+        "token_cost": 32,
+        "source_pair_id": "seed_2",
+        "source_uri": "",
+        "consistency": "none"
+      },
+      {
+        "id": "k_dau_doc",
+        "kind": "business_term",
+        "title": "DAU",
+        "content": "Daily active users, deduplicated by user_id; any app launch that day counts",
+        "origin": "retrieval",
+        "routes": [
+          "retrieval"
+        ],
+        "asset_ids": [],
+        "terms": [
+          "DAU"
+        ],
+        "relevance": 1.0,
+        "token_cost": 19,
+        "source_pair_id": null,
+        "source_uri": "",
+        "consistency": "none"
+      },
+      {
+        "id": "pair:seed_4",
+        "kind": "pair",
+        "title": "Last 30 days DAU trend by channel",
+        "content": "Earlier query \"Last 30 days DAU trend by channel\" selected app.user_active_d (metrics=['DAU']; grain=day; time_range=last_30_days)",
+        "origin": "pair",
+        "routes": [
+          "pair"
+        ],
+        "asset_ids": [
+          "app.user_active_d"
+        ],
+        "terms": [
+          "DAU",
+          "TREND",
+          "CHANNEL"
+        ],
+        "relevance": 0.3333,
+        "token_cost": 38,
+        "source_pair_id": "seed_4",
+        "source_uri": "",
+        "consistency": "none"
+      }
+    ],
+    "views": {
+      "coordination": {
+        "consumer": "coordination",
+        "item_ids": [
+          "k_ctr",
+          "k_dau_meta",
+          "k_dau",
+          "k_ctr_meta",
+          "k_edau",
+          "pair:seed_6",
+          "k_ctr_daily_history",
+          "pair:seed_2",
+          "k_dau_doc",
+          "pair:seed_4"
+        ],
+        "token_budget": null,
+        "used_tokens": 240,
+        "excluded": []
+      },
+      "planner": {
+        "consumer": "planner",
+        "item_ids": [
+          "k_ctr",
+          "k_dau_meta",
+          "k_dau",
+          "k_ctr_meta",
+          "k_edau",
+          "pair:seed_6",
+          "k_ctr_daily_history",
+          "pair:seed_2",
+          "k_dau_doc",
+          "pair:seed_4"
+        ],
+        "token_budget": null,
+        "used_tokens": 240,
+        "excluded": []
+      },
+      "recall.bi_asset_discovery": {
+        "consumer": "recall.bi_asset_discovery",
+        "item_ids": [
+          "k_ctr",
+          "k_dau_meta",
+          "k_dau",
+          "k_ctr_meta",
+          "k_edau",
+          "k_ctr_daily_history"
+        ],
+        "token_budget": null,
+        "used_tokens": 111,
+        "excluded": [
+          {
+            "item_id": "k_dau_doc",
+            "title": "DAU",
+            "reason": "kind_filtered",
+            "detail": "kind=business_term"
+          },
+          {
+            "item_id": "pair:seed_6",
+            "title": "Last calendar month CTR by platform",
+            "reason": "topk",
+            "detail": "score=0.667 topk=6"
+          },
+          {
+            "item_id": "pair:seed_2",
+            "title": "Daily CTR and CVR by platform",
+            "reason": "topk",
+            "detail": "score=0.571 topk=6"
+          },
+          {
+            "item_id": "pair:seed_4",
+            "title": "Last 30 days DAU trend by channel",
+            "reason": "topk",
+            "detail": "score=0.333 topk=6"
+          }
+        ]
+      },
+      "recall.lineage_discovery": {
+        "consumer": "recall.lineage_discovery",
+        "item_ids": [
+          "k_ctr",
+          "k_dau_meta",
+          "k_dau",
+          "k_ctr_meta",
+          "k_edau",
+          "k_ctr_daily_history"
+        ],
+        "token_budget": null,
+        "used_tokens": 111,
+        "excluded": [
+          {
+            "item_id": "k_dau_doc",
+            "title": "DAU",
+            "reason": "kind_filtered",
+            "detail": "kind=business_term"
+          },
+          {
+            "item_id": "pair:seed_6",
+            "title": "Last calendar month CTR by platform",
+            "reason": "topk",
+            "detail": "score=0.533 topk=6"
+          },
+          {
+            "item_id": "pair:seed_2",
+            "title": "Daily CTR and CVR by platform",
+            "reason": "topk",
+            "detail": "score=0.457 topk=6"
+          },
+          {
+            "item_id": "pair:seed_4",
+            "title": "Last 30 days DAU trend by channel",
+            "reason": "topk",
+            "detail": "score=0.267 topk=6"
+          }
+        ]
+      },
+      "recall.caliber_lookup": {
+        "consumer": "recall.caliber_lookup",
+        "item_ids": [
+          "k_ctr",
+          "k_dau_meta",
+          "k_dau",
+          "k_ctr_meta",
+          "k_edau",
+          "k_ctr_daily_history",
+          "k_dau_doc"
+        ],
+        "token_budget": null,
+        "used_tokens": 130,
+        "excluded": [
+          {
+            "item_id": "pair:seed_6",
+            "title": "Last calendar month CTR by platform",
+            "reason": "kind_filtered",
+            "detail": "kind=pair"
+          },
+          {
+            "item_id": "pair:seed_2",
+            "title": "Daily CTR and CVR by platform",
+            "reason": "kind_filtered",
+            "detail": "kind=pair"
+          },
+          {
+            "item_id": "pair:seed_4",
+            "title": "Last 30 days DAU trend by channel",
+            "reason": "kind_filtered",
+            "detail": "kind=pair"
+          }
+        ]
+      },
+      "recall.dim_value_resolver": {
+        "consumer": "recall.dim_value_resolver",
+        "item_ids": [
+          "k_dau_meta",
+          "k_ctr_meta",
+          "k_ctr_daily_history",
+          "k_dau_doc"
+        ],
+        "token_budget": null,
+        "used_tokens": 79,
+        "excluded": [
+          {
+            "item_id": "k_ctr",
+            "title": "CTR",
+            "reason": "kind_filtered",
+            "detail": "kind=metric_def"
+          },
+          {
+            "item_id": "k_dau",
+            "title": "DAU",
+            "reason": "kind_filtered",
+            "detail": "kind=metric_def"
+          },
+          {
+            "item_id": "k_edau",
+            "title": "eDAU",
+            "reason": "kind_filtered",
+            "detail": "kind=metric_def"
+          },
+          {
+            "item_id": "pair:seed_6",
+            "title": "Last calendar month CTR by platform",
+            "reason": "kind_filtered",
+            "detail": "kind=pair"
+          },
+          {
+            "item_id": "pair:seed_2",
+            "title": "Daily CTR and CVR by platform",
+            "reason": "kind_filtered",
+            "detail": "kind=pair"
+          },
+          {
+            "item_id": "pair:seed_4",
+            "title": "Last 30 days DAU trend by channel",
+            "reason": "kind_filtered",
+            "detail": "kind=pair"
+          }
+        ]
+      },
+      "recall.omni_discovery": {
+        "consumer": "recall.omni_discovery",
+        "item_ids": [
+          "k_ctr",
+          "k_dau_meta",
+          "k_dau",
+          "k_ctr_meta",
+          "k_edau",
+          "pair:seed_6",
+          "k_ctr_daily_history",
+          "k_dau_doc"
+        ],
+        "token_budget": null,
+        "used_tokens": 170,
+        "excluded": [
+          {
+            "item_id": "pair:seed_2",
+            "title": "Daily CTR and CVR by platform",
+            "reason": "topk",
+            "detail": "score=0.457 topk=8"
+          },
+          {
+            "item_id": "pair:seed_4",
+            "title": "Last 30 days DAU trend by channel",
+            "reason": "topk",
+            "detail": "score=0.267 topk=8"
+          }
+        ]
+      },
+      "recall.checks": {
+        "consumer": "recall.checks",
+        "item_ids": [
+          "k_ctr",
+          "k_dau_meta",
+          "k_dau",
+          "k_ctr_meta",
+          "k_edau",
+          "k_ctr_daily_history",
+          "k_dau_doc"
+        ],
+        "token_budget": null,
+        "used_tokens": 130,
+        "excluded": [
+          {
+            "item_id": "pair:seed_6",
+            "title": "Last calendar month CTR by platform",
+            "reason": "kind_filtered",
+            "detail": "kind=pair"
+          },
+          {
+            "item_id": "pair:seed_2",
+            "title": "Daily CTR and CVR by platform",
+            "reason": "kind_filtered",
+            "detail": "kind=pair"
+          },
+          {
+            "item_id": "pair:seed_4",
+            "title": "Last 30 days DAU trend by channel",
+            "reason": "kind_filtered",
+            "detail": "kind=pair"
+          }
+        ]
+      },
+      "selection": {
+        "consumer": "selection",
+        "item_ids": [
+          "k_ctr",
+          "k_dau_meta",
+          "k_dau",
+          "k_ctr_meta",
+          "k_edau",
+          "k_ctr_daily_history",
+          "k_dau_doc"
+        ],
+        "token_budget": null,
+        "used_tokens": 130,
+        "excluded": [
+          {
+            "item_id": "pair:seed_6",
+            "title": "Last calendar month CTR by platform",
+            "reason": "kind_filtered",
+            "detail": "kind=pair"
+          },
+          {
+            "item_id": "pair:seed_2",
+            "title": "Daily CTR and CVR by platform",
+            "reason": "kind_filtered",
+            "detail": "kind=pair"
+          },
+          {
+            "item_id": "pair:seed_4",
+            "title": "Last 30 days DAU trend by channel",
+            "reason": "kind_filtered",
+            "detail": "kind=pair"
+          }
+        ]
+      }
+    },
+    "dropped": [
+      {
+        "item_id": "pair:seed_1",
+        "title": "Daily DAU overview",
+        "reason": "redundant",
+        "detail": "Δ=-0.0174 cost=29 Δ/c=-0.000600 < τ=0.001"
+      }
+    ],
+    "trace": [
+      {
+        "step": 1,
+        "item_id": "k_ctr",
+        "utility": 1.0,
+        "cost": 11,
+        "delta": 1.0,
+        "ratio": 0.090909,
+        "interactions": {}
+      },
+      {
+        "step": 2,
+        "item_id": "k_dau_meta",
+        "utility": 1.0,
+        "cost": 15,
+        "delta": 1.0,
+        "ratio": 0.066667,
+        "interactions": {}
+      },
+      {
+        "step": 3,
+        "item_id": "k_dau",
+        "utility": 1.0,
+        "cost": 20,
+        "delta": 1.2,
+        "ratio": 0.06,
+        "interactions": {
+          "k_dau_meta": 0.2
+        }
+      },
+      {
+        "step": 4,
+        "item_id": "k_ctr_meta",
+        "utility": 1.0,
+        "cost": 20,
+        "delta": 1.2,
+        "ratio": 0.06,
+        "interactions": {
+          "k_ctr": 0.2
+        }
+      },
+      {
+        "step": 5,
+        "item_id": "k_edau",
+        "utility": 0.75,
+        "cost": 20,
+        "delta": 0.4688,
+        "ratio": 0.023438,
+        "interactions": {
+          "k_dau": -0.2812
+        }
+      },
+      {
+        "step": 6,
+        "item_id": "pair:seed_6",
+        "utility": 0.6667,
+        "cost": 40,
+        "delta": 0.9334,
+        "ratio": 0.023334,
+        "interactions": {
+          "k_ctr": 0.1333,
+          "k_ctr_meta": 0.1333
+        }
+      },
+      {
+        "step": 7,
+        "item_id": "k_ctr_daily_history",
+        "utility": 0.5714,
+        "cost": 25,
+        "delta": 0.3625,
+        "ratio": 0.0145,
+        "interactions": {
+          "k_dau_meta": -0.2089
+        }
+      },
+      {
+        "step": 8,
+        "item_id": "pair:seed_2",
+        "utility": 0.5714,
+        "cost": 32,
+        "delta": 0.36,
+        "ratio": 0.011249,
+        "interactions": {
+          "pair:seed_6": -0.3257,
+          "k_ctr_daily_history": 0.1143
+        }
+      },
+      {
+        "step": 9,
+        "item_id": "k_dau_doc",
+        "utility": 1.0,
+        "cost": 19,
+        "delta": 0.1967,
+        "ratio": 0.010354,
+        "interactions": {
+          "k_dau": -0.8033
+        }
+      },
+      {
+        "step": 10,
+        "item_id": "pair:seed_4",
+        "utility": 0.3333,
+        "cost": 38,
+        "delta": 0.213,
+        "ratio": 0.005605,
+        "interactions": {
+          "k_dau_meta": 0.0667,
+          "k_dau": 0.0667,
+          "pair:seed_6": -0.136,
+          "pair:seed_2": -0.1176
+        }
+      }
+    ],
+    "token_budget": 500,
+    "tau": 0.001,
+    "used_tokens": 240,
+    "candidate_count": 11,
+    "route_status": {
+      "pair": "ok",
+      "retrieval": "ok"
+    },
+    "route_stats": {
+      "pair": {
+        "count": 9,
+        "tokens": 240,
+        "top_relevance": 0.6667,
+        "kinds": {
+          "pair": 4,
+          "metric_def": 3,
+          "asset_meta": 2
+        }
+      },
+      "retrieval": {
+        "count": 6,
+        "tokens": 105,
+        "top_relevance": 1.0,
+        "kinds": {
+          "metric_def": 3,
+          "business_term": 1,
+          "asset_meta": 2
+        }
+      }
+    },
+    "pair_matches": [
+      {
+        "pair_id": "seed_6",
+        "query": "Last calendar month CTR by platform",
+        "similarity": 0.6667,
+        "asset_ids": [
+          "dws.ad_ctr_m"
+        ],
+        "knowledge_titles": [
+          "CTR"
+        ],
+        "token_cost": 52,
+        "reliability": 1.0
+      },
+      {
+        "pair_id": "seed_2",
+        "query": "Daily CTR and CVR by platform",
+        "similarity": 0.5714,
+        "asset_ids": [
+          "dws.ad_ctr_d"
+        ],
+        "knowledge_titles": [
+          "dws.ad_ctr_d metadata"
+        ],
+        "token_cost": 57,
+        "reliability": 1.0
+      },
+      {
+        "pair_id": "seed_1",
+        "query": "Daily DAU overview",
+        "similarity": 0.3333,
+        "asset_ids": [
+          "app.user_active_d"
+        ],
+        "knowledge_titles": [
+          "DAU",
+          "app.user_active_d metadata"
+        ],
+        "token_cost": 72,
+        "reliability": 1.0
+      },
+      {
+        "pair_id": "seed_4",
+        "query": "Last 30 days DAU trend by channel",
+        "similarity": 0.3333,
+        "asset_ids": [
+          "app.user_active_d"
+        ],
+        "knowledge_titles": [
+          "DAU"
+        ],
+        "token_cost": 59,
+        "reliability": 1.0
+      }
+    ],
+    "total_value": 6.9344,
+    "covered_terms": [
+      "DAU",
+      "CTR",
+      "PLATFORM"
+    ],
+    "uncovered_terms": [],
+    "pair_hits": 7,
+    "retrieval_hits": 6
+  },
+  "contract": {
+    "query": "Last 7 days DAU and CTR by platform.",
+    "intent": {
+      "session_id": "ui",
+      "query": "Last 7 days DAU and CTR by platform.",
+      "query_normalized": null,
+      "intent_type": "data_fetch",
+      "intent_sub_type": null,
+      "asset_refs": [],
+      "domain": "community",
+      "sub_domain": [
+        "recommendation"
+      ],
+      "kb_intents": [],
+      "keywords": [
+        "DAU",
+        "CTR",
+        "platform"
+      ],
+      "dim_terms": [],
+      "time_hint": "Last 7 days",
+      "notes": "Domain signal count favors community (['DAU'])",
+      "source": "rule",
+      "rule_ids": [
+        "domain.signals.community",
+        "sub_domain.trigger.recommendation"
+      ],
+      "fallback_reason": "[llm] LLM not configured",
+      "warnings": []
+    },
+    "metrics": {
+      "value": [
+        "DAU",
+        "CTR"
+      ],
+      "source": "user",
+      "rule_id": null,
+      "note": ""
+    },
+    "caliber": {
+      "value": "Click-through rate = clicks / impressions",
+      "source": "knowledge",
+      "rule_id": "default.caliber.knowledge_or_standard",
+      "note": "Use the retrieved metric definition when available, or the standard definition by default."
+    },
+    "grain": {
+      "value": "day",
+      "source": "default",
+      "rule_id": "default.grain.day",
+      "note": "No grain specified. Use daily observations."
+    },
+    "time_range": {
+      "value": "last_7_days",
+      "source": "user",
+      "rule_id": null,
+      "note": ""
+    },
+    "dimensions": {
+      "value": [
+        "platform"
+      ],
+      "source": "user",
+      "rule_id": null,
+      "note": ""
+    },
+    "filters": {
+      "value": [],
+      "source": "default",
+      "rule_id": "default.filters.none",
+      "note": "No filters specified. Use the full population."
+    },
+    "extras": {},
+    "status": "ready"
+  },
+  "plan": {
+    "chosen": {
+      "name": "per_caliber",
+      "graph": {
+        "nodes": [
+          {
+            "id": "omni_discovery@DAU",
+            "role": "omni_discovery",
+            "subtask": "Multi-channel search (DAU)",
+            "params": {},
+            "phase": "recall",
+            "channels": [
+              "bi",
+              "graph",
+              "knowledge"
+            ],
+            "targets": [
+              "DAU"
+            ]
+          },
+          {
+            "id": "omni_discovery@CTR",
+            "role": "omni_discovery",
+            "subtask": "Multi-channel search (CTR)",
+            "params": {},
+            "phase": "recall",
+            "channels": [
+              "bi",
+              "graph",
+              "knowledge"
+            ],
+            "targets": [
+              "CTR"
+            ]
+          }
+        ],
+        "edges": []
+      },
+      "source": "rule",
+      "score": 0.683636364,
+      "score_breakdown": {
+        "coverage": 1.0,
+        "parallelism": 0.6,
+        "cost": 0.181818182,
+        "agents": 2.0,
+        "work": 6.0,
+        "makespan": 3.0,
+        "n_ref": 11.0,
+        "covered_total": 6.0,
+        "units_total": 6.0,
+        "coverage_term": 0.6,
+        "parallel_term": 0.12,
+        "cost_term": 0.036363636,
+        "degree_std": 0.0
+      },
+      "schedule": [
+        {
+          "id": "omni_discovery@CTR",
+          "start": 0,
+          "end": 3,
+          "duration": 3,
+          "covers": [
+            "CTR×bi",
+            "CTR×graph",
+            "CTR×knowledge"
+          ]
+        },
+        {
+          "id": "omni_discovery@DAU",
+          "start": 0,
+          "end": 3,
+          "duration": 3,
+          "covers": [
+            "DAU×bi",
+            "DAU×graph",
+            "DAU×knowledge"
+          ]
+        }
+      ],
+      "covered_pairs": [
+        "CTR×bi",
+        "CTR×graph",
+        "CTR×knowledge",
+        "DAU×bi",
+        "DAU×graph",
+        "DAU×knowledge"
+      ],
+      "feasible": true,
+      "violations": [],
+      "rationale": "Assign one agent per metric. Each agent searches BI, lineage and knowledge in sequence. Metrics run in parallel."
+    },
+    "candidates": [
+      {
+        "name": "per_caliber",
+        "graph": {
+          "nodes": [
+            {
+              "id": "omni_discovery@DAU",
+              "role": "omni_discovery",
+              "subtask": "Multi-channel search (DAU)",
+              "params": {},
+              "phase": "recall",
+              "channels": [
+                "bi",
+                "graph",
+                "knowledge"
+              ],
+              "targets": [
+                "DAU"
+              ]
+            },
+            {
+              "id": "omni_discovery@CTR",
+              "role": "omni_discovery",
+              "subtask": "Multi-channel search (CTR)",
+              "params": {},
+              "phase": "recall",
+              "channels": [
+                "bi",
+                "graph",
+                "knowledge"
+              ],
+              "targets": [
+                "CTR"
+              ]
+            }
+          ],
+          "edges": []
+        },
+        "source": "rule",
+        "score": 0.683636364,
+        "score_breakdown": {
+          "coverage": 1.0,
+          "parallelism": 0.6,
+          "cost": 0.181818182,
+          "agents": 2.0,
+          "work": 6.0,
+          "makespan": 3.0,
+          "n_ref": 11.0,
+          "covered_total": 6.0,
+          "units_total": 6.0,
+          "coverage_term": 0.6,
+          "parallel_term": 0.12,
+          "cost_term": 0.036363636,
+          "degree_std": 0.0
+        },
+        "schedule": [
+          {
+            "id": "omni_discovery@CTR",
+            "start": 0,
+            "end": 3,
+            "duration": 3,
+            "covers": [
+              "CTR×bi",
+              "CTR×graph",
+              "CTR×knowledge"
+            ]
+          },
+          {
+            "id": "omni_discovery@DAU",
+            "start": 0,
+            "end": 3,
+            "duration": 3,
+            "covers": [
+              "DAU×bi",
+              "DAU×graph",
+              "DAU×knowledge"
+            ]
+          }
+        ],
+        "covered_pairs": [
+          "CTR×bi",
+          "CTR×graph",
+          "CTR×knowledge",
+          "DAU×bi",
+          "DAU×graph",
+          "DAU×knowledge"
+        ],
+        "feasible": true,
+        "violations": [],
+        "rationale": "Assign one agent per metric. Each agent searches BI, lineage and knowledge in sequence. Metrics run in parallel."
+      },
+      {
+        "name": "split_bi_graph",
+        "graph": {
+          "nodes": [
+            {
+              "id": "bi_asset_discovery@DAU",
+              "role": "bi_asset_discovery",
+              "subtask": "BI asset discovery (DAU)",
+              "params": {},
+              "phase": "recall",
+              "channels": [
+                "bi"
+              ],
+              "targets": [
+                "DAU"
+              ]
+            },
+            {
+              "id": "bi_asset_discovery@CTR",
+              "role": "bi_asset_discovery",
+              "subtask": "BI asset discovery (CTR)",
+              "params": {},
+              "phase": "recall",
+              "channels": [
+                "bi"
+              ],
+              "targets": [
+                "CTR"
+              ]
+            },
+            {
+              "id": "lineage_discovery@DAU",
+              "role": "lineage_discovery",
+              "subtask": "Table and field lineage (DAU)",
+              "params": {},
+              "phase": "recall",
+              "channels": [
+                "graph"
+              ],
+              "targets": [
+                "DAU"
+              ]
+            },
+            {
+              "id": "lineage_discovery@CTR",
+              "role": "lineage_discovery",
+              "subtask": "Table and field lineage (CTR)",
+              "params": {},
+              "phase": "recall",
+              "channels": [
+                "graph"
+              ],
+              "targets": [
+                "CTR"
+              ]
+            },
+            {
+              "id": "caliber_lookup@DAU+CTR",
+              "role": "caliber_lookup",
+              "subtask": "Definition lookup (DAU, CTR)",
+              "params": {},
+              "phase": "recall",
+              "channels": [
+                "knowledge"
+              ],
+              "targets": [
+                "DAU",
+                "CTR"
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "src": "bi_asset_discovery@DAU",
+              "dst": "lineage_discovery@DAU",
+              "kind": "dep"
+            },
+            {
+              "src": "bi_asset_discovery@CTR",
+              "dst": "lineage_discovery@CTR",
+              "kind": "dep"
+            }
+          ]
+        },
+        "source": "rule",
+        "score": 0.669090909,
+        "score_breakdown": {
+          "coverage": 1.0,
+          "parallelism": 0.8,
+          "cost": 0.454545455,
+          "agents": 5.0,
+          "work": 6.0,
+          "makespan": 2.0,
+          "n_ref": 11.0,
+          "covered_total": 6.0,
+          "units_total": 6.0,
+          "coverage_term": 0.6,
+          "parallel_term": 0.16,
+          "cost_term": 0.090909091,
+          "degree_std": 0.4
+        },
+        "schedule": [
+          {
+            "id": "bi_asset_discovery@CTR",
+            "start": 0,
+            "end": 1,
+            "duration": 1,
+            "covers": [
+              "CTR×bi"
+            ]
+          },
+          {
+            "id": "bi_asset_discovery@DAU",
+            "start": 0,
+            "end": 1,
+            "duration": 1,
+            "covers": [
+              "DAU×bi"
+            ]
+          },
+          {
+            "id": "caliber_lookup@DAU+CTR",
+            "start": 0,
+            "end": 2,
+            "duration": 2,
+            "covers": [
+              "CTR×knowledge",
+              "DAU×knowledge"
+            ]
+          },
+          {
+            "id": "lineage_discovery@CTR",
+            "start": 1,
+            "end": 2,
+            "duration": 1,
+            "covers": [
+              "CTR×graph"
+            ]
+          },
+          {
+            "id": "lineage_discovery@DAU",
+            "start": 1,
+            "end": 2,
+            "duration": 1,
+            "covers": [
+              "DAU×graph"
+            ]
+          }
+        ],
+        "covered_pairs": [
+          "CTR×bi",
+          "CTR×graph",
+          "CTR×knowledge",
+          "DAU×bi",
+          "DAU×graph",
+          "DAU×knowledge"
+        ],
+        "feasible": true,
+        "violations": [],
+        "rationale": "Split the BI and lineage searches by metric and batch the other channels."
+      },
+      {
+        "name": "lanes",
+        "graph": {
+          "nodes": [
+            {
+              "id": "bi_asset_discovery@DAU",
+              "role": "bi_asset_discovery",
+              "subtask": "BI asset discovery (DAU)",
+              "params": {},
+              "phase": "recall",
+              "channels": [
+                "bi"
+              ],
+              "targets": [
+                "DAU"
+              ]
+            },
+            {
+              "id": "bi_asset_discovery@CTR",
+              "role": "bi_asset_discovery",
+              "subtask": "BI asset discovery (CTR)",
+              "params": {},
+              "phase": "recall",
+              "channels": [
+                "bi"
+              ],
+              "targets": [
+                "CTR"
+              ]
+            },
+            {
+              "id": "lineage_discovery@DAU",
+              "role": "lineage_discovery",
+              "subtask": "Table and field lineage (DAU)",
+              "params": {},
+              "phase": "recall",
+              "channels": [
+                "graph"
+              ],
+              "targets": [
+                "DAU"
+              ]
+            },
+            {
+              "id": "lineage_discovery@CTR",
+              "role": "lineage_discovery",
+              "subtask": "Table and field lineage (CTR)",
+              "params": {},
+              "phase": "recall",
+              "channels": [
+                "graph"
+              ],
+              "targets": [
+                "CTR"
+              ]
+            },
+            {
+              "id": "caliber_lookup@DAU",
+              "role": "caliber_lookup",
+              "subtask": "Definition lookup (DAU)",
+              "params": {},
+              "phase": "recall",
+              "channels": [
+                "knowledge"
+              ],
+              "targets": [
+                "DAU"
+              ]
+            },
+            {
+              "id": "caliber_lookup@CTR",
+              "role": "caliber_lookup",
+              "subtask": "Definition lookup (CTR)",
+              "params": {},
+              "phase": "recall",
+              "channels": [
+                "knowledge"
+              ],
+              "targets": [
+                "CTR"
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "src": "bi_asset_discovery@DAU",
+              "dst": "lineage_discovery@DAU",
+              "kind": "dep"
+            },
+            {
+              "src": "bi_asset_discovery@CTR",
+              "dst": "lineage_discovery@CTR",
+              "kind": "dep"
+            }
+          ]
+        },
+        "source": "rule",
+        "score": 0.650909091,
+        "score_breakdown": {
+          "coverage": 1.0,
+          "parallelism": 0.8,
+          "cost": 0.545454545,
+          "agents": 6.0,
+          "work": 6.0,
+          "makespan": 2.0,
+          "n_ref": 11.0,
+          "covered_total": 6.0,
+          "units_total": 6.0,
+          "coverage_term": 0.6,
+          "parallel_term": 0.16,
+          "cost_term": 0.109090909,
+          "degree_std": 0.471404521
+        },
+        "schedule": [
+          {
+            "id": "bi_asset_discovery@CTR",
+            "start": 0,
+            "end": 1,
+            "duration": 1,
+            "covers": [
+              "CTR×bi"
+            ]
+          },
+          {
+            "id": "bi_asset_discovery@DAU",
+            "start": 0,
+            "end": 1,
+            "duration": 1,
+            "covers": [
+              "DAU×bi"
+            ]
+          },
+          {
+            "id": "caliber_lookup@CTR",
+            "start": 0,
+            "end": 1,
+            "duration": 1,
+            "covers": [
+              "CTR×knowledge"
+            ]
+          },
+          {
+            "id": "caliber_lookup@DAU",
+            "start": 0,
+            "end": 1,
+            "duration": 1,
+            "covers": [
+              "DAU×knowledge"
+            ]
+          },
+          {
+            "id": "lineage_discovery@CTR",
+            "start": 1,
+            "end": 2,
+            "duration": 1,
+            "covers": [
+              "CTR×graph"
+            ]
+          },
+          {
+            "id": "lineage_discovery@DAU",
+            "start": 1,
+            "end": 2,
+            "duration": 1,
+            "covers": [
+              "DAU×graph"
+            ]
+          }
+        ],
+        "covered_pairs": [
+          "CTR×bi",
+          "CTR×graph",
+          "CTR×knowledge",
+          "DAU×bi",
+          "DAU×graph",
+          "DAU×knowledge"
+        ],
+        "feasible": true,
+        "violations": [],
+        "rationale": "Give each metric an independent pipeline. Its BI search precedes lineage, while definition lookup runs concurrently. This requires more agents."
+      }
+    ],
+    "max_parallel": 4,
+    "mode": "recall_and_select",
+    "level": "L2",
+    "level_rule_id": "level.l2.uncovered_goals",
+    "level_reason": "The retrieved knowledge does not bind platform to a field. Run full retrieval and selection.",
+    "level_basis": [
+      "platform"
+    ],
+    "sub_goals": [
+      {
+        "kind": "metric",
+        "name": "DAU",
+        "status": "covered",
+        "reason": "The retrieved definitions identify the required assets ['app.user_active_d', 'dws.user_active_d', 'dws.user_active_m', 'dws.user_active_valid_d'] and use the requested metric definition.",
+        "rule_id": "goal.covered.knowledge_assets",
+        "asset_ids": [
+          "app.user_active_d",
+          "dws.user_active_d",
+          "dws.user_active_m",
+          "dws.user_active_valid_d"
+        ]
+      },
+      {
+        "kind": "metric",
+        "name": "CTR",
+        "status": "covered",
+        "reason": "The retrieved definitions identify the required assets ['dws.ad_ctr_m', 'dws.ad_ctr_d'] and use the requested metric definition.",
+        "rule_id": "goal.covered.knowledge_assets",
+        "asset_ids": [
+          "dws.ad_ctr_m",
+          "dws.ad_ctr_d"
+        ]
+      },
+      {
+        "kind": "dimension",
+        "name": "platform",
+        "status": "uncovered",
+        "reason": "The retrieved knowledge does not cover this dimension.",
+        "rule_id": "goal.uncovered.dim_unknown",
+        "asset_ids": []
+      }
+    ],
+    "known_assets": [],
+    "context": {
+      "metrics": [
+        "DAU",
+        "CTR"
+      ],
+      "dimensions": [
+        "platform"
+      ],
+      "domain": "community",
+      "channels": [
+        "bi",
+        "graph",
+        "knowledge"
+      ],
+      "units": [
+        {
+          "caliber": "DAU",
+          "channel": "bi",
+          "covered": false,
+          "evidence": ""
+        },
+        {
+          "caliber": "DAU",
+          "channel": "graph",
+          "covered": false,
+          "evidence": ""
+        },
+        {
+          "caliber": "DAU",
+          "channel": "knowledge",
+          "covered": false,
+          "evidence": ""
+        },
+        {
+          "caliber": "CTR",
+          "channel": "bi",
+          "covered": false,
+          "evidence": ""
+        },
+        {
+          "caliber": "CTR",
+          "channel": "graph",
+          "covered": false,
+          "evidence": ""
+        },
+        {
+          "caliber": "CTR",
+          "channel": "knowledge",
+          "covered": false,
+          "evidence": ""
+        }
+      ],
+      "required_dims": [
+        "metric_match",
+        "caliber",
+        "grain_fit",
+        "dim_coverage",
+        "freshness"
+      ],
+      "satisfied_dims": [],
+      "max_parallel": 4,
+      "w_coverage": 0.6,
+      "w_parallel": 0.2,
+      "w_cost": 0.2,
+      "role_channels": {
+        "bi_asset_discovery": [
+          "bi"
+        ],
+        "lineage_discovery": [
+          "graph"
+        ],
+        "caliber_lookup": [
+          "knowledge"
+        ],
+        "omni_discovery": [
+          "bi",
+          "graph",
+          "knowledge"
+        ],
+        "dim_value_resolver": [
+          "dim_value"
+        ]
+      },
+      "role_dims": {
+        "bi_asset_discovery": [
+          "freshness",
+          "grain_fit",
+          "metric_match"
+        ],
+        "lineage_discovery": [
+          "dim_coverage",
+          "metric_match"
+        ],
+        "caliber_lookup": [
+          "caliber"
+        ],
+        "omni_discovery": [
+          "caliber",
+          "dim_coverage",
+          "freshness",
+          "grain_fit",
+          "metric_match"
+        ],
+        "dim_value_resolver": [
+          "dim_coverage"
+        ]
+      },
+      "role_limits": {
+        "bi_asset_discovery": 3,
+        "lineage_discovery": 2,
+        "caliber_lookup": 3,
+        "omni_discovery": 2,
+        "dim_value_resolver": 2
+      },
+      "role_phase": {
+        "bi_asset_discovery": "recall",
+        "lineage_discovery": "recall",
+        "caliber_lookup": "recall",
+        "omni_discovery": "recall",
+        "dim_value_resolver": "recall"
+      }
+    },
+    "recall_params": {
+      "asset_types": [
+        "chart",
+        "dataset",
+        "hive_table",
+        "knowledge"
+      ],
+      "top_k": 10,
+      "enrich": "perm,attrs",
+      "knowledge_areas": [
+        "community"
+      ],
+      "knowledge_subdomains": [
+        "recommendation"
+      ],
+      "knowledge_context_only": true,
+      "knowledge_two_stage": false,
+      "knowledge_chunk_retrieve": true,
+      "kb_intents": [],
+      "kb_top_k": 0,
+      "graph_comm": false,
+      "keywords": [
+        "DAU",
+        "CTR",
+        "platform"
+      ],
+      "graph_domain": "community",
+      "graph_sub_domain": [
+        "recommendation"
+      ]
+    },
+    "degraded": false,
+    "llm_used": false,
+    "notes": []
+  },
+  "recall": {
+    "first_round": null,
+    "dataset_checks": {},
+    "supplement": {
+      "status": "skipped",
+      "gaps": [],
+      "added_ids": [],
+      "denied_ids": [],
+      "unverified_parent_ids": []
+    },
+    "candidates": [
+      {
+        "asset_id": "app.user_active_d",
+        "name": "App-layer user activity (daily)",
+        "asset_type": "table",
+        "meta": {
+          "grain": "day",
+          "partition_field": "dt",
+          "partition_latest": "2026-11-23",
+          "fields": [
+            "dt",
+            "platform",
+            "channel",
+            "dau"
+          ],
+          "owner": null,
+          "permission_scope": "public",
+          "extra": {
+            "lineage_seeds": [
+              "app.user_active_d",
+              "dws.user_active_d",
+              "dws.user_active_m",
+              "dws.user_active_valid_d",
+              "chart.growth_core_dau"
+            ]
+          },
+          "description": "Certified daily active users by platform and channel",
+          "tags": [],
+          "field_aliases": {},
+          "field_roles": {},
+          "primary_keys": [
+            "dt",
+            "platform",
+            "channel"
+          ],
+          "main_table": "app_user_active_d",
+          "heat_30d": 9000,
+          "ref_count": 150,
+          "is_summary_dashboard": false,
+          "is_strict": null,
+          "metric_ids": [],
+          "supported_dims": [],
+          "cube_filters": {},
+          "sql_rules": [],
+          "knowledge_docs": [],
+          "domains": []
+        },
+        "evidence_ids": [
+          "ev_bc43a0cb",
+          "ev_39853bf7",
+          "ev_e496dc11",
+          "ev_0018fa78",
+          "ev_e2f2e19e",
+          "ev_94306d77",
+          "ev_5a00955b"
+        ],
+        "found_by": [
+          "omni_discovery"
+        ],
+        "channels": [
+          "bi",
+          "knowledge:graph",
+          "knowledge:vector"
+        ],
+        "retrieval_score": 1.0
+      },
+      {
+        "asset_id": "dws.user_active_d",
+        "name": "User daily-active detail",
+        "asset_type": "table",
+        "meta": {
+          "grain": "day",
+          "partition_field": "dt",
+          "partition_latest": "2026-11-23",
+          "fields": [
+            "dt",
+            "platform",
+            "channel",
+            "dau"
+          ],
+          "owner": null,
+          "permission_scope": "public",
+          "extra": {
+            "lineage_seeds": [
+              "app.user_active_d",
+              "dws.user_active_d",
+              "dws.user_active_m",
+              "dws.user_active_valid_d",
+              "chart.growth_core_dau"
+            ]
+          },
+          "description": null,
+          "tags": [],
+          "field_aliases": {},
+          "field_roles": {},
+          "primary_keys": [
+            "dt",
+            "platform",
+            "channel"
+          ],
+          "main_table": "dws_user_active_d",
+          "heat_30d": 6000,
+          "ref_count": 80,
+          "is_summary_dashboard": false,
+          "is_strict": null,
+          "metric_ids": [],
+          "supported_dims": [],
+          "cube_filters": {},
+          "sql_rules": [],
+          "knowledge_docs": [],
+          "domains": []
+        },
+        "evidence_ids": [
+          "ev_5121f81a",
+          "ev_9f8bb899",
+          "ev_2a166245",
+          "ev_cf8ba1ff",
+          "ev_b988d317",
+          "ev_cdbb5562",
+          "ev_b07bc8d4"
+        ],
+        "found_by": [
+          "omni_discovery"
+        ],
+        "channels": [
+          "bi",
+          "knowledge:graph",
+          "knowledge:vector"
+        ],
+        "retrieval_score": 1.0
+      },
+      {
+        "asset_id": "dws.user_active_m",
+        "name": "User monthly-active summary",
+        "asset_type": "table",
+        "meta": {
+          "grain": "month",
+          "partition_field": "dt",
+          "partition_latest": "2026-11-23",
+          "fields": [
+            "dt",
+            "platform",
+            "channel",
+            "dau"
+          ],
+          "owner": null,
+          "permission_scope": "public",
+          "extra": {
+            "lineage_seeds": [
+              "app.user_active_d",
+              "dws.user_active_d",
+              "dws.user_active_m",
+              "dws.user_active_valid_d",
+              "chart.growth_core_dau"
+            ]
+          },
+          "description": null,
+          "tags": [],
+          "field_aliases": {},
+          "field_roles": {},
+          "primary_keys": [
+            "dt",
+            "platform",
+            "channel"
+          ],
+          "main_table": "dws_user_active_m",
+          "heat_30d": 2500,
+          "ref_count": 30,
+          "is_summary_dashboard": false,
+          "is_strict": null,
+          "metric_ids": [],
+          "supported_dims": [],
+          "cube_filters": {},
+          "sql_rules": [],
+          "knowledge_docs": [],
+          "domains": []
+        },
+        "evidence_ids": [
+          "ev_e4300a61",
+          "ev_88fb14cb",
+          "ev_7dba8692",
+          "ev_63c6ba2c",
+          "ev_12dbbe26",
+          "ev_ef68b5d9",
+          "ev_2aac331f"
+        ],
+        "found_by": [
+          "omni_discovery"
+        ],
+        "channels": [
+          "bi",
+          "knowledge:graph",
+          "knowledge:vector"
+        ],
+        "retrieval_score": 1.0
+      },
+      {
+        "asset_id": "dws.ad_ctr_m",
+        "name": "Ad CTR monthly table",
+        "asset_type": "table",
+        "meta": {
+          "grain": "month",
+          "partition_field": "dt",
+          "partition_latest": "2026-11-23",
+          "fields": [
+            "dt",
+            "platform",
+            "ctr"
+          ],
+          "owner": null,
+          "permission_scope": "public",
+          "extra": {
+            "lineage_seeds": [
+              "dws.ad_ctr_m",
+              "dws.ad_ctr_d",
+              "app.ad_perf_board_d",
+              "dws.ad_ctr_h",
+              "dwd.ad_click_log"
+            ]
+          },
+          "description": null,
+          "tags": [],
+          "field_aliases": {},
+          "field_roles": {},
+          "primary_keys": [
+            "dt",
+            "platform"
+          ],
+          "main_table": "dws_ad_ctr_m",
+          "heat_30d": 1800,
+          "ref_count": 25,
+          "is_summary_dashboard": false,
+          "is_strict": null,
+          "metric_ids": [],
+          "supported_dims": [],
+          "cube_filters": {},
+          "sql_rules": [],
+          "knowledge_docs": [],
+          "domains": []
+        },
+        "evidence_ids": [
+          "ev_be0bdc95",
+          "ev_693ed4b6",
+          "ev_9d69d37e",
+          "ev_2eb66bff",
+          "ev_1faf40ed",
+          "ev_b607d77d",
+          "ev_930d2a89"
+        ],
+        "found_by": [
+          "omni_discovery"
+        ],
+        "channels": [
+          "bi",
+          "knowledge:graph",
+          "knowledge:vector"
+        ],
+        "retrieval_score": 1.0
+      },
+      {
+        "asset_id": "dws.user_active_valid_d",
+        "name": "Valid daily-active detail",
+        "asset_type": "table",
+        "meta": {
+          "grain": "day",
+          "partition_field": "dt",
+          "partition_latest": "2026-11-23",
+          "fields": [
+            "dt",
+            "platform",
+            "channel",
+            "edau"
+          ],
+          "owner": null,
+          "permission_scope": "public",
+          "extra": {
+            "lineage_seeds": [
+              "app.user_active_d",
+              "dws.user_active_d",
+              "dws.user_active_m",
+              "dws.user_active_valid_d",
+              "chart.growth_core_dau"
+            ]
+          },
+          "description": null,
+          "tags": [],
+          "field_aliases": {},
+          "field_roles": {},
+          "primary_keys": [
+            "dt",
+            "platform",
+            "channel"
+          ],
+          "main_table": "dws_user_active_valid_d",
+          "heat_30d": 1200,
+          "ref_count": 20,
+          "is_summary_dashboard": false,
+          "is_strict": null,
+          "metric_ids": [],
+          "supported_dims": [],
+          "cube_filters": {},
+          "sql_rules": [],
+          "knowledge_docs": [],
+          "domains": []
+        },
+        "evidence_ids": [
+          "ev_0ad98be1",
+          "ev_d5b75e2e",
+          "ev_be11b4a9",
+          "ev_a9d0c10f",
+          "ev_kn_k_edau_dws.user_active_valid_d"
+        ],
+        "found_by": [
+          "omni_discovery"
+        ],
+        "channels": [
+          "bi",
+          "knowledge:graph"
+        ],
+        "retrieval_score": 0.7
+      },
+      {
+        "asset_id": "dws.ad_ctr_d",
+        "name": "Ad CTR / conversion daily table",
+        "asset_type": "table",
+        "meta": {
+          "grain": "day",
+          "partition_field": "dt",
+          "partition_latest": "2026-11-23",
+          "fields": [
+            "dt",
+            "platform",
+            "ctr",
+            "cvr"
+          ],
+          "owner": null,
+          "permission_scope": "public",
+          "extra": {
+            "lineage_seeds": [
+              "dws.ad_ctr_m",
+              "dws.ad_ctr_d",
+              "app.ad_perf_board_d",
+              "dws.ad_ctr_h",
+              "dwd.ad_click_log"
+            ]
+          },
+          "description": null,
+          "tags": [],
+          "field_aliases": {},
+          "field_roles": {},
+          "primary_keys": [
+            "dt",
+            "platform"
+          ],
+          "main_table": "dws_ad_ctr_d",
+          "heat_30d": 5200,
+          "ref_count": 70,
+          "is_summary_dashboard": false,
+          "is_strict": null,
+          "metric_ids": [],
+          "supported_dims": [],
+          "cube_filters": {},
+          "sql_rules": [],
+          "knowledge_docs": [],
+          "domains": []
+        },
+        "evidence_ids": [
+          "ev_90ea4271",
+          "ev_805aeb4d",
+          "ev_1dc10132",
+          "ev_52533798",
+          "ev_635870e6",
+          "ev_62689c5a"
+        ],
+        "found_by": [
+          "omni_discovery"
+        ],
+        "channels": [
+          "bi",
+          "knowledge:graph"
+        ],
+        "retrieval_score": 0.7
+      },
+      {
+        "asset_id": "app.ad_perf_board_d",
+        "name": "App-layer ad performance board (daily)",
+        "asset_type": "table",
+        "meta": {
+          "grain": "day",
+          "partition_field": "dt",
+          "partition_latest": "2026-11-23",
+          "fields": [
+            "dt",
+            "platform",
+            "ctr",
+            "impressions",
+            "clicks"
+          ],
+          "owner": null,
+          "permission_scope": "public",
+          "extra": {
+            "lineage_seeds": [
+              "dws.ad_ctr_m",
+              "dws.ad_ctr_d",
+              "app.ad_perf_board_d",
+              "dws.ad_ctr_h",
+              "dwd.ad_click_log"
+            ]
+          },
+          "description": "Certified ad performance board",
+          "tags": [],
+          "field_aliases": {},
+          "field_roles": {},
+          "primary_keys": [
+            "dt",
+            "platform"
+          ],
+          "main_table": "app_ad_perf_board_d",
+          "heat_30d": 7600,
+          "ref_count": 110,
+          "is_summary_dashboard": false,
+          "is_strict": null,
+          "metric_ids": [],
+          "supported_dims": [],
+          "cube_filters": {},
+          "sql_rules": [],
+          "knowledge_docs": [],
+          "domains": []
+        },
+        "evidence_ids": [
+          "ev_bdcfd6e1",
+          "ev_4299393f",
+          "ev_90916821",
+          "ev_a2c5f010",
+          "ev_5e50d0ef",
+          "ev_2332708b"
+        ],
+        "found_by": [
+          "omni_discovery"
+        ],
+        "channels": [
+          "bi",
+          "knowledge:graph"
+        ],
+        "retrieval_score": 0.7
+      },
+      {
+        "asset_id": "dws.ad_ctr_h",
+        "name": "Ad CTR hourly table",
+        "asset_type": "table",
+        "meta": {
+          "grain": "hour",
+          "partition_field": "dt",
+          "partition_latest": "2026-11-23",
+          "fields": [
+            "dt",
+            "hour",
+            "platform",
+            "ctr"
+          ],
+          "owner": null,
+          "permission_scope": "public",
+          "extra": {
+            "lineage_seeds": [
+              "dws.ad_ctr_m",
+              "dws.ad_ctr_d",
+              "app.ad_perf_board_d",
+              "dws.ad_ctr_h",
+              "dwd.ad_click_log"
+            ]
+          },
+          "description": null,
+          "tags": [],
+          "field_aliases": {},
+          "field_roles": {},
+          "primary_keys": [
+            "dt",
+            "hour",
+            "platform"
+          ],
+          "main_table": "dws_ad_ctr_h",
+          "heat_30d": 900,
+          "ref_count": 12,
+          "is_summary_dashboard": false,
+          "is_strict": null,
+          "metric_ids": [],
+          "supported_dims": [],
+          "cube_filters": {},
+          "sql_rules": [],
+          "knowledge_docs": [],
+          "domains": []
+        },
+        "evidence_ids": [
+          "ev_b699a7dc",
+          "ev_9001f6e9",
+          "ev_1722c6c0",
+          "ev_905a88f8"
+        ],
+        "found_by": [
+          "omni_discovery"
+        ],
+        "channels": [
+          "bi",
+          "knowledge:graph"
+        ],
+        "retrieval_score": 0.7
+      },
+      {
+        "asset_id": "dwd.ad_click_log",
+        "name": "Ad click detail log",
+        "asset_type": "table",
+        "meta": {
+          "grain": "day",
+          "partition_field": "dt",
+          "partition_latest": "2026-11-23",
+          "fields": [
+            "dt",
+            "ad_id",
+            "platform",
+            "is_click"
+          ],
+          "owner": null,
+          "permission_scope": "public",
+          "extra": {
+            "lineage_seeds": [
+              "dws.ad_ctr_m",
+              "dws.ad_ctr_d",
+              "app.ad_perf_board_d",
+              "dws.ad_ctr_h",
+              "dwd.ad_click_log"
+            ]
+          },
+          "description": null,
+          "tags": [],
+          "field_aliases": {},
+          "field_roles": {},
+          "primary_keys": [],
+          "main_table": "dwd_ad_click_log",
+          "heat_30d": 400,
+          "ref_count": 8,
+          "is_summary_dashboard": false,
+          "is_strict": null,
+          "metric_ids": [],
+          "supported_dims": [],
+          "cube_filters": {},
+          "sql_rules": [],
+          "knowledge_docs": [],
+          "domains": []
+        },
+        "evidence_ids": [
+          "ev_2d88a631",
+          "ev_b91297a7",
+          "ev_48bec867",
+          "ev_60f81c8e"
+        ],
+        "found_by": [
+          "omni_discovery"
+        ],
+        "channels": [
+          "bi",
+          "knowledge:graph"
+        ],
+        "retrieval_score": 0.7
+      },
+      {
+        "asset_id": "chart.growth_core_dau",
+        "name": "Growth core board: DAU",
+        "asset_type": "chart",
+        "meta": {
+          "grain": "day",
+          "partition_field": "dt",
+          "partition_latest": "2026-11-23",
+          "fields": [],
+          "owner": null,
+          "permission_scope": "public",
+          "extra": {},
+          "description": null,
+          "tags": [],
+          "field_aliases": {},
+          "field_roles": {},
+          "primary_keys": [],
+          "main_table": null,
+          "heat_30d": 4000,
+          "ref_count": 60,
+          "is_summary_dashboard": false,
+          "is_strict": false,
+          "metric_ids": [
+            "DAU"
+          ],
+          "supported_dims": [
+            "platform",
+            "channel"
+          ],
+          "cube_filters": {},
+          "sql_rules": [],
+          "knowledge_docs": [],
+          "domains": []
+        },
+        "evidence_ids": [
+          "ev_d0ac1ff4",
+          "ev_0d576b1a",
+          "ev_0fe42a02"
+        ],
+        "found_by": [
+          "omni_discovery"
+        ],
+        "channels": [
+          "bi"
+        ],
+        "retrieval_score": 0.6
+      },
+      {
+        "asset_id": "chart.ad_dashboard_ctr",
+        "name": "Ad dashboard: CTR trend",
+        "asset_type": "chart",
+        "meta": {
+          "grain": "day",
+          "partition_field": "dt",
+          "partition_latest": "2026-11-23",
+          "fields": [],
+          "owner": null,
+          "permission_scope": "public",
+          "extra": {},
+          "description": null,
+          "tags": [],
+          "field_aliases": {},
+          "field_roles": {},
+          "primary_keys": [],
+          "main_table": null,
+          "heat_30d": 3000,
+          "ref_count": 40,
+          "is_summary_dashboard": false,
+          "is_strict": false,
+          "metric_ids": [
+            "CTR"
+          ],
+          "supported_dims": [
+            "platform"
+          ],
+          "cube_filters": {},
+          "sql_rules": [],
+          "knowledge_docs": [],
+          "domains": []
+        },
+        "evidence_ids": [
+          "ev_f311cc86",
+          "ev_9f10a87e",
+          "ev_b42e9252"
+        ],
+        "found_by": [
+          "omni_discovery"
+        ],
+        "channels": [
+          "bi"
+        ],
+        "retrieval_score": 0.6
+      }
+    ],
+    "evidences": [
+      {
+        "id": "ev_bc43a0cb",
+        "asset_id": "app.user_active_d",
+        "kind": "grain",
+        "statement": "App-layer user activity (daily) grain=day",
+        "value": "day",
+        "role": "omni_discovery",
+        "source": "bi_asset",
+        "confidence": 0.7,
+        "subject": ""
+      },
+      {
+        "id": "ev_5121f81a",
+        "asset_id": "dws.user_active_d",
+        "kind": "grain",
+        "statement": "User daily-active detail grain=day",
+        "value": "day",
+        "role": "omni_discovery",
+        "source": "bi_asset",
+        "confidence": 0.7,
+        "subject": ""
+      },
+      {
+        "id": "ev_0ad98be1",
+        "asset_id": "dws.user_active_valid_d",
+        "kind": "grain",
+        "statement": "Valid daily-active detail grain=day",
+        "value": "day",
+        "role": "omni_discovery",
+        "source": "bi_asset",
+        "confidence": 0.7,
+        "subject": ""
+      },
+      {
+        "id": "ev_e4300a61",
+        "asset_id": "dws.user_active_m",
+        "kind": "grain",
+        "statement": "User monthly-active summary grain=month",
+        "value": "month",
+        "role": "omni_discovery",
+        "source": "bi_asset",
+        "confidence": 0.7,
+        "subject": ""
+      },
+      {
+        "id": "ev_d0ac1ff4",
+        "asset_id": "chart.growth_core_dau",
+        "kind": "grain",
+        "statement": "Growth core board: DAU grain=day",
+        "value": "day",
+        "role": "omni_discovery",
+        "source": "bi_asset",
+        "confidence": 0.7,
+        "subject": ""
+      },
+      {
+        "id": "ev_39853bf7",
+        "asset_id": "app.user_active_d",
+        "kind": "usage",
+        "statement": "Lineage search found App-layer user activity (daily)",
+        "value": null,
+        "role": "omni_discovery",
+        "source": "graph",
+        "confidence": 0.6,
+        "subject": ""
+      },
+      {
+        "id": "ev_9f8bb899",
+        "asset_id": "dws.user_active_d",
+        "kind": "usage",
+        "statement": "Lineage search found User daily-active detail",
+        "value": null,
+        "role": "omni_discovery",
+        "source": "graph",
+        "confidence": 0.6,
+        "subject": ""
+      },
+      {
+        "id": "ev_d5b75e2e",
+        "asset_id": "dws.user_active_valid_d",
+        "kind": "usage",
+        "statement": "Lineage search found Valid daily-active detail",
+        "value": null,
+        "role": "omni_discovery",
+        "source": "graph",
+        "confidence": 0.6,
+        "subject": ""
+      },
+      {
+        "id": "ev_88fb14cb",
+        "asset_id": "dws.user_active_m",
+        "kind": "usage",
+        "statement": "Lineage search found User monthly-active summary",
+        "value": null,
+        "role": "omni_discovery",
+        "source": "graph",
+        "confidence": 0.6,
+        "subject": ""
+      },
+      {
+        "id": "ev_e496dc11",
+        "asset_id": "app.user_active_d",
+        "kind": "caliber",
+        "statement": "Daily active users, deduplicated by user_id; caliber = any app launch that day",
+        "value": "Daily active users, deduplicated by user_id; caliber = any app launch that day",
+        "role": "omni_discovery",
+        "source": "knowledge_hybrid",
+        "confidence": 1.0,
+        "subject": ""
+      },
+      {
+        "id": "ev_2a166245",
+        "asset_id": "dws.user_active_d",
+        "kind": "caliber",
+        "statement": "Daily active users, deduplicated by user_id; caliber = any app launch that day",
+        "value": "Daily active users, deduplicated by user_id; caliber = any app launch that day",
+        "role": "omni_discovery",
+        "source": "knowledge_hybrid",
+        "confidence": 1.0,
+        "subject": ""
+      },
+      {
+        "id": "ev_7dba8692",
+        "asset_id": "dws.user_active_m",
+        "kind": "caliber",
+        "statement": "Daily active users, deduplicated by user_id; caliber = any app launch that day",
+        "value": "Daily active users, deduplicated by user_id; caliber = any app launch that day",
+        "role": "omni_discovery",
+        "source": "knowledge_hybrid",
+        "confidence": 1.0,
+        "subject": ""
+      },
+      {
+        "id": "ev_0018fa78",
+        "asset_id": "app.user_active_d",
+        "kind": "freshness",
+        "statement": "App-layer user activity (daily) latest partition: 2026-11-23",
+        "value": "2026-11-23",
+        "role": "omni_discovery",
+        "source": "partition_meta",
+        "confidence": 0.6,
+        "subject": ""
+      },
+      {
+        "id": "ev_cf8ba1ff",
+        "asset_id": "dws.user_active_d",
+        "kind": "freshness",
+        "statement": "User daily-active detail latest partition: 2026-11-23",
+        "value": "2026-11-23",
+        "role": "omni_discovery",
+        "source": "partition_meta",
+        "confidence": 0.6,
+        "subject": ""
+      },
+      {
+        "id": "ev_be11b4a9",
+        "asset_id": "dws.user_active_valid_d",
+        "kind": "freshness",
+        "statement": "Valid daily-active detail latest partition: 2026-11-23",
+        "value": "2026-11-23",
+        "role": "omni_discovery",
+        "source": "partition_meta",
+        "confidence": 0.6,
+        "subject": ""
+      },
+      {
+        "id": "ev_63c6ba2c",
+        "asset_id": "dws.user_active_m",
+        "kind": "freshness",
+        "statement": "User monthly-active summary latest partition: 2026-11-23",
+        "value": "2026-11-23",
+        "role": "omni_discovery",
+        "source": "partition_meta",
+        "confidence": 0.6,
+        "subject": ""
+      },
+      {
+        "id": "ev_0d576b1a",
+        "asset_id": "chart.growth_core_dau",
+        "kind": "freshness",
+        "statement": "Growth core board: DAU latest partition: 2026-11-23",
+        "value": "2026-11-23",
+        "role": "omni_discovery",
+        "source": "partition_meta",
+        "confidence": 0.6,
+        "subject": ""
+      },
+      {
+        "id": "ev_e2f2e19e",
+        "asset_id": "app.user_active_d",
+        "kind": "field",
+        "statement": "App-layer user activity (daily) supports dimensions ['platform']",
+        "value": [
+          "platform"
+        ],
+        "role": "omni_discovery",
+        "source": "bi_asset",
+        "confidence": 0.6,
+        "subject": ""
+      },
+      {
+        "id": "ev_b988d317",
+        "asset_id": "dws.user_active_d",
+        "kind": "field",
+        "statement": "User daily-active detail supports dimensions ['platform']",
+        "value": [
+          "platform"
+        ],
+        "role": "omni_discovery",
+        "source": "bi_asset",
+        "confidence": 0.6,
+        "subject": ""
+      },
+      {
+        "id": "ev_a9d0c10f",
+        "asset_id": "dws.user_active_valid_d",
+        "kind": "field",
+        "statement": "Valid daily-active detail supports dimensions ['platform']",
+        "value": [
+          "platform"
+        ],
+        "role": "omni_discovery",
+        "source": "bi_asset",
+        "confidence": 0.6,
+        "subject": ""
+      },
+      {
+        "id": "ev_12dbbe26",
+        "asset_id": "dws.user_active_m",
+        "kind": "field",
+        "statement": "User monthly-active summary supports dimensions ['platform']",
+        "value": [
+          "platform"
+        ],
+        "role": "omni_discovery",
+        "source": "bi_asset",
+        "confidence": 0.6,
+        "subject": ""
+      },
+      {
+        "id": "ev_0fe42a02",
+        "asset_id": "chart.growth_core_dau",
+        "kind": "field",
+        "statement": "Growth core board: DAU supports dimensions ['platform']",
+        "value": [
+          "platform"
+        ],
+        "role": "omni_discovery",
+        "source": "bi_asset",
+        "confidence": 0.6,
+        "subject": ""
+      },
+      {
+        "id": "ev_94306d77",
+        "asset_id": "app.user_active_d",
+        "kind": "other",
+        "statement": "Fields shared with User daily-active detail: ['channel', 'dau', 'dt', 'platform']",
+        "value": [
+          "channel",
+          "dau",
+          "dt",
+          "platform"
+        ],
+        "role": "omni_discovery",
+        "source": "cross_check",
+        "confidence": 0.7,
+        "subject": ""
+      },
+      {
+        "id": "ev_cdbb5562",
+        "asset_id": "dws.user_active_d",
+        "kind": "other",
+        "statement": "Fields shared with App-layer user activity (daily): ['channel', 'dau', 'dt', 'platform']",
+        "value": [
+          "channel",
+          "dau",
+          "dt",
+          "platform"
+        ],
+        "role": "omni_discovery",
+        "source": "cross_check",
+        "confidence": 0.7,
+        "subject": ""
+      },
+      {
+        "id": "ev_5a00955b",
+        "asset_id": "app.user_active_d",
+        "kind": "other",
+        "statement": "Fields shared with User monthly-active summary: ['channel', 'dau', 'dt', 'platform']",
+        "value": [
+          "channel",
+          "dau",
+          "dt",
+          "platform"
+        ],
+        "role": "omni_discovery",
+        "source": "cross_check",
+        "confidence": 0.7,
+        "subject": ""
+      },
+      {
+        "id": "ev_ef68b5d9",
+        "asset_id": "dws.user_active_m",
+        "kind": "other",
+        "statement": "Fields shared with App-layer user activity (daily): ['channel', 'dau', 'dt', 'platform']",
+        "value": [
+          "channel",
+          "dau",
+          "dt",
+          "platform"
+        ],
+        "role": "omni_discovery",
+        "source": "cross_check",
+        "confidence": 0.7,
+        "subject": ""
+      },
+      {
+        "id": "ev_b07bc8d4",
+        "asset_id": "dws.user_active_d",
+        "kind": "other",
+        "statement": "Fields shared with User monthly-active summary: ['channel', 'dau', 'dt', 'platform']",
+        "value": [
+          "channel",
+          "dau",
+          "dt",
+          "platform"
+        ],
+        "role": "omni_discovery",
+        "source": "cross_check",
+        "confidence": 0.7,
+        "subject": ""
+      },
+      {
+        "id": "ev_2aac331f",
+        "asset_id": "dws.user_active_m",
+        "kind": "other",
+        "statement": "Fields shared with User daily-active detail: ['channel', 'dau', 'dt', 'platform']",
+        "value": [
+          "channel",
+          "dau",
+          "dt",
+          "platform"
+        ],
+        "role": "omni_discovery",
+        "source": "cross_check",
+        "confidence": 0.7,
+        "subject": ""
+      },
+      {
+        "id": "ev_be0bdc95",
+        "asset_id": "dws.ad_ctr_m",
+        "kind": "grain",
+        "statement": "Ad CTR monthly table grain=month",
+        "value": "month",
+        "role": "omni_discovery",
+        "source": "bi_asset",
+        "confidence": 0.7,
+        "subject": ""
+      },
+      {
+        "id": "ev_90ea4271",
+        "asset_id": "dws.ad_ctr_d",
+        "kind": "grain",
+        "statement": "Ad CTR / conversion daily table grain=day",
+        "value": "day",
+        "role": "omni_discovery",
+        "source": "bi_asset",
+        "confidence": 0.7,
+        "subject": ""
+      },
+      {
+        "id": "ev_bdcfd6e1",
+        "asset_id": "app.ad_perf_board_d",
+        "kind": "grain",
+        "statement": "App-layer ad performance board (daily) grain=day",
+        "value": "day",
+        "role": "omni_discovery",
+        "source": "bi_asset",
+        "confidence": 0.7,
+        "subject": ""
+      },
+      {
+        "id": "ev_b699a7dc",
+        "asset_id": "dws.ad_ctr_h",
+        "kind": "grain",
+        "statement": "Ad CTR hourly table grain=hour",
+        "value": "hour",
+        "role": "omni_discovery",
+        "source": "bi_asset",
+        "confidence": 0.7,
+        "subject": ""
+      },
+      {
+        "id": "ev_2d88a631",
+        "asset_id": "dwd.ad_click_log",
+        "kind": "grain",
+        "statement": "Ad click detail log grain=day",
+        "value": "day",
+        "role": "omni_discovery",
+        "source": "bi_asset",
+        "confidence": 0.7,
+        "subject": ""
+      },
+      {
+        "id": "ev_f311cc86",
+        "asset_id": "chart.ad_dashboard_ctr",
+        "kind": "grain",
+        "statement": "Ad dashboard: CTR trend grain=day",
+        "value": "day",
+        "role": "omni_discovery",
+        "source": "bi_asset",
+        "confidence": 0.7,
+        "subject": ""
+      },
+      {
+        "id": "ev_693ed4b6",
+        "asset_id": "dws.ad_ctr_m",
+        "kind": "usage",
+        "statement": "Lineage search found Ad CTR monthly table",
+        "value": null,
+        "role": "omni_discovery",
+        "source": "graph",
+        "confidence": 0.6,
+        "subject": ""
+      },
+      {
+        "id": "ev_805aeb4d",
+        "asset_id": "dws.ad_ctr_d",
+        "kind": "usage",
+        "statement": "Lineage search found Ad CTR / conversion daily table",
+        "value": null,
+        "role": "omni_discovery",
+        "source": "graph",
+        "confidence": 0.6,
+        "subject": ""
+      },
+      {
+        "id": "ev_4299393f",
+        "asset_id": "app.ad_perf_board_d",
+        "kind": "usage",
+        "statement": "Lineage search found App-layer ad performance board (daily)",
+        "value": null,
+        "role": "omni_discovery",
+        "source": "graph",
+        "confidence": 0.6,
+        "subject": ""
+      },
+      {
+        "id": "ev_9001f6e9",
+        "asset_id": "dws.ad_ctr_h",
+        "kind": "usage",
+        "statement": "Lineage search found Ad CTR hourly table",
+        "value": null,
+        "role": "omni_discovery",
+        "source": "graph",
+        "confidence": 0.6,
+        "subject": ""
+      },
+      {
+        "id": "ev_b91297a7",
+        "asset_id": "dwd.ad_click_log",
+        "kind": "usage",
+        "statement": "Lineage search found Ad click detail log",
+        "value": null,
+        "role": "omni_discovery",
+        "source": "graph",
+        "confidence": 0.6,
+        "subject": ""
+      },
+      {
+        "id": "ev_9d69d37e",
+        "asset_id": "dws.ad_ctr_m",
+        "kind": "caliber",
+        "statement": "Click-through rate = clicks / impressions",
+        "value": "Click-through rate = clicks / impressions",
+        "role": "omni_discovery",
+        "source": "knowledge_hybrid",
+        "confidence": 1.0,
+        "subject": ""
+      },
+      {
+        "id": "ev_2eb66bff",
+        "asset_id": "dws.ad_ctr_m",
+        "kind": "freshness",
+        "statement": "Ad CTR monthly table latest partition: 2026-11-23",
+        "value": "2026-11-23",
+        "role": "omni_discovery",
+        "source": "partition_meta",
+        "confidence": 0.6,
+        "subject": ""
+      },
+      {
+        "id": "ev_1dc10132",
+        "asset_id": "dws.ad_ctr_d",
+        "kind": "freshness",
+        "statement": "Ad CTR / conversion daily table latest partition: 2026-11-23",
+        "value": "2026-11-23",
+        "role": "omni_discovery",
+        "source": "partition_meta",
+        "confidence": 0.6,
+        "subject": ""
+      },
+      {
+        "id": "ev_90916821",
+        "asset_id": "app.ad_perf_board_d",
+        "kind": "freshness",
+        "statement": "App-layer ad performance board (daily) latest partition: 2026-11-23",
+        "value": "2026-11-23",
+        "role": "omni_discovery",
+        "source": "partition_meta",
+        "confidence": 0.6,
+        "subject": ""
+      },
+      {
+        "id": "ev_1722c6c0",
+        "asset_id": "dws.ad_ctr_h",
+        "kind": "freshness",
+        "statement": "Ad CTR hourly table latest partition: 2026-11-23",
+        "value": "2026-11-23",
+        "role": "omni_discovery",
+        "source": "partition_meta",
+        "confidence": 0.6,
+        "subject": ""
+      },
+      {
+        "id": "ev_48bec867",
+        "asset_id": "dwd.ad_click_log",
+        "kind": "freshness",
+        "statement": "Ad click detail log latest partition: 2026-11-23",
+        "value": "2026-11-23",
+        "role": "omni_discovery",
+        "source": "partition_meta",
+        "confidence": 0.6,
+        "subject": ""
+      },
+      {
+        "id": "ev_9f10a87e",
+        "asset_id": "chart.ad_dashboard_ctr",
+        "kind": "freshness",
+        "statement": "Ad dashboard: CTR trend latest partition: 2026-11-23",
+        "value": "2026-11-23",
+        "role": "omni_discovery",
+        "source": "partition_meta",
+        "confidence": 0.6,
+        "subject": ""
+      },
+      {
+        "id": "ev_1faf40ed",
+        "asset_id": "dws.ad_ctr_m",
+        "kind": "field",
+        "statement": "Ad CTR monthly table supports dimensions ['platform']",
+        "value": [
+          "platform"
+        ],
+        "role": "omni_discovery",
+        "source": "bi_asset",
+        "confidence": 0.6,
+        "subject": ""
+      },
+      {
+        "id": "ev_52533798",
+        "asset_id": "dws.ad_ctr_d",
+        "kind": "field",
+        "statement": "Ad CTR / conversion daily table supports dimensions ['platform']",
+        "value": [
+          "platform"
+        ],
+        "role": "omni_discovery",
+        "source": "bi_asset",
+        "confidence": 0.6,
+        "subject": ""
+      },
+      {
+        "id": "ev_a2c5f010",
+        "asset_id": "app.ad_perf_board_d",
+        "kind": "field",
+        "statement": "App-layer ad performance board (daily) supports dimensions ['platform']",
+        "value": [
+          "platform"
+        ],
+        "role": "omni_discovery",
+        "source": "bi_asset",
+        "confidence": 0.6,
+        "subject": ""
+      },
+      {
+        "id": "ev_905a88f8",
+        "asset_id": "dws.ad_ctr_h",
+        "kind": "field",
+        "statement": "Ad CTR hourly table supports dimensions ['platform']",
+        "value": [
+          "platform"
+        ],
+        "role": "omni_discovery",
+        "source": "bi_asset",
+        "confidence": 0.6,
+        "subject": ""
+      },
+      {
+        "id": "ev_60f81c8e",
+        "asset_id": "dwd.ad_click_log",
+        "kind": "field",
+        "statement": "Ad click detail log supports dimensions ['platform']",
+        "value": [
+          "platform"
+        ],
+        "role": "omni_discovery",
+        "source": "bi_asset",
+        "confidence": 0.6,
+        "subject": ""
+      },
+      {
+        "id": "ev_b42e9252",
+        "asset_id": "chart.ad_dashboard_ctr",
+        "kind": "field",
+        "statement": "Ad dashboard: CTR trend supports dimensions ['platform']",
+        "value": [
+          "platform"
+        ],
+        "role": "omni_discovery",
+        "source": "bi_asset",
+        "confidence": 0.6,
+        "subject": ""
+      },
+      {
+        "id": "ev_b607d77d",
+        "asset_id": "dws.ad_ctr_m",
+        "kind": "other",
+        "statement": "Fields shared with Ad CTR / conversion daily table: ['ctr', 'dt', 'platform']",
+        "value": [
+          "ctr",
+          "dt",
+          "platform"
+        ],
+        "role": "omni_discovery",
+        "source": "cross_check",
+        "confidence": 0.7,
+        "subject": ""
+      },
+      {
+        "id": "ev_635870e6",
+        "asset_id": "dws.ad_ctr_d",
+        "kind": "other",
+        "statement": "Fields shared with Ad CTR monthly table: ['ctr', 'dt', 'platform']",
+        "value": [
+          "ctr",
+          "dt",
+          "platform"
+        ],
+        "role": "omni_discovery",
+        "source": "cross_check",
+        "confidence": 0.7,
+        "subject": ""
+      },
+      {
+        "id": "ev_930d2a89",
+        "asset_id": "dws.ad_ctr_m",
+        "kind": "other",
+        "statement": "Fields shared with App-layer ad performance board (daily): ['ctr', 'dt', 'platform']",
+        "value": [
+          "ctr",
+          "dt",
+          "platform"
+        ],
+        "role": "omni_discovery",
+        "source": "cross_check",
+        "confidence": 0.7,
+        "subject": ""
+      },
+      {
+        "id": "ev_5e50d0ef",
+        "asset_id": "app.ad_perf_board_d",
+        "kind": "other",
+        "statement": "Fields shared with Ad CTR monthly table: ['ctr', 'dt', 'platform']",
+        "value": [
+          "ctr",
+          "dt",
+          "platform"
+        ],
+        "role": "omni_discovery",
+        "source": "cross_check",
+        "confidence": 0.7,
+        "subject": ""
+      },
+      {
+        "id": "ev_62689c5a",
+        "asset_id": "dws.ad_ctr_d",
+        "kind": "other",
+        "statement": "Fields shared with App-layer ad performance board (daily): ['ctr', 'dt', 'platform']",
+        "value": [
+          "ctr",
+          "dt",
+          "platform"
+        ],
+        "role": "omni_discovery",
+        "source": "cross_check",
+        "confidence": 0.7,
+        "subject": ""
+      },
+      {
+        "id": "ev_2332708b",
+        "asset_id": "app.ad_perf_board_d",
+        "kind": "other",
+        "statement": "Fields shared with Ad CTR / conversion daily table: ['ctr', 'dt', 'platform']",
+        "value": [
+          "ctr",
+          "dt",
+          "platform"
+        ],
+        "role": "omni_discovery",
+        "source": "cross_check",
+        "confidence": 0.7,
+        "subject": ""
+      },
+      {
+        "id": "ev_kn_k_edau_dws.user_active_valid_d",
+        "asset_id": "dws.user_active_valid_d",
+        "kind": "caliber",
+        "statement": "Valid daily active users: DAU after removing cheating devices; caliber = eDAU",
+        "value": "Valid daily active users: DAU after removing cheating devices; caliber = eDAU",
+        "role": "preinjection",
+        "source": "preinjected_knowledge",
+        "confidence": 0.75,
+        "subject": ""
+      }
+    ],
+    "conflicts": [],
+    "role_reports": [
+      {
+        "node_id": "omni_discovery@DAU",
+        "role": "omni_discovery",
+        "status": "ok",
+        "error": "",
+        "candidates": [
+          {
+            "asset_id": "app.user_active_d",
+            "name": "App-layer user activity (daily)",
+            "asset_type": "table",
+            "meta": {
+              "grain": "day",
+              "partition_field": "dt",
+              "partition_latest": "2026-11-23",
+              "fields": [
+                "dt",
+                "platform",
+                "channel",
+                "dau"
+              ],
+              "owner": null,
+              "permission_scope": "public",
+              "extra": {
+                "lineage_seeds": [
+                  "app.user_active_d",
+                  "dws.user_active_d",
+                  "dws.user_active_m",
+                  "dws.user_active_valid_d",
+                  "chart.growth_core_dau"
+                ]
+              },
+              "description": "Certified daily active users by platform and channel",
+              "tags": [],
+              "field_aliases": {},
+              "field_roles": {},
+              "primary_keys": [
+                "dt",
+                "platform",
+                "channel"
+              ],
+              "main_table": "app_user_active_d",
+              "heat_30d": 9000,
+              "ref_count": 150,
+              "is_summary_dashboard": false,
+              "is_strict": null,
+              "metric_ids": [],
+              "supported_dims": [],
+              "cube_filters": {},
+              "sql_rules": [],
+              "knowledge_docs": [],
+              "domains": []
+            },
+            "evidence_ids": [],
+            "found_by": [
+              "omni_discovery"
+            ],
+            "channels": [
+              "bi",
+              "knowledge:graph",
+              "knowledge:vector"
+            ],
+            "retrieval_score": 0.9
+          },
+          {
+            "asset_id": "dws.user_active_d",
+            "name": "User daily-active detail",
+            "asset_type": "table",
+            "meta": {
+              "grain": "day",
+              "partition_field": "dt",
+              "partition_latest": "2026-11-23",
+              "fields": [
+                "dt",
+                "platform",
+                "channel",
+                "dau"
+              ],
+              "owner": null,
+              "permission_scope": "public",
+              "extra": {
+                "lineage_seeds": [
+                  "app.user_active_d",
+                  "dws.user_active_d",
+                  "dws.user_active_m",
+                  "dws.user_active_valid_d",
+                  "chart.growth_core_dau"
+                ]
+              },
+              "description": null,
+              "tags": [],
+              "field_aliases": {},
+              "field_roles": {},
+              "primary_keys": [
+                "dt",
+                "platform",
+                "channel"
+              ],
+              "main_table": "dws_user_active_d",
+              "heat_30d": 6000,
+              "ref_count": 80,
+              "is_summary_dashboard": false,
+              "is_strict": null,
+              "metric_ids": [],
+              "supported_dims": [],
+              "cube_filters": {},
+              "sql_rules": [],
+              "knowledge_docs": [],
+              "domains": []
+            },
+            "evidence_ids": [],
+            "found_by": [
+              "omni_discovery"
+            ],
+            "channels": [
+              "bi",
+              "knowledge:graph",
+              "knowledge:vector"
+            ],
+            "retrieval_score": 0.9
+          },
+          {
+            "asset_id": "dws.user_active_valid_d",
+            "name": "Valid daily-active detail",
+            "asset_type": "table",
+            "meta": {
+              "grain": "day",
+              "partition_field": "dt",
+              "partition_latest": "2026-11-23",
+              "fields": [
+                "dt",
+                "platform",
+                "channel",
+                "edau"
+              ],
+              "owner": null,
+              "permission_scope": "public",
+              "extra": {
+                "lineage_seeds": [
+                  "app.user_active_d",
+                  "dws.user_active_d",
+                  "dws.user_active_m",
+                  "dws.user_active_valid_d",
+                  "chart.growth_core_dau"
+                ]
+              },
+              "description": null,
+              "tags": [],
+              "field_aliases": {},
+              "field_roles": {},
+              "primary_keys": [
+                "dt",
+                "platform",
+                "channel"
+              ],
+              "main_table": "dws_user_active_valid_d",
+              "heat_30d": 1200,
+              "ref_count": 20,
+              "is_summary_dashboard": false,
+              "is_strict": null,
+              "metric_ids": [],
+              "supported_dims": [],
+              "cube_filters": {},
+              "sql_rules": [],
+              "knowledge_docs": [],
+              "domains": []
+            },
+            "evidence_ids": [],
+            "found_by": [
+              "omni_discovery"
+            ],
+            "channels": [
+              "bi",
+              "knowledge:graph"
+            ],
+            "retrieval_score": 0.6
+          },
+          {
+            "asset_id": "dws.user_active_m",
+            "name": "User monthly-active summary",
+            "asset_type": "table",
+            "meta": {
+              "grain": "month",
+              "partition_field": "dt",
+              "partition_latest": "2026-11-23",
+              "fields": [
+                "dt",
+                "platform",
+                "channel",
+                "dau"
+              ],
+              "owner": null,
+              "permission_scope": "public",
+              "extra": {
+                "lineage_seeds": [
+                  "app.user_active_d",
+                  "dws.user_active_d",
+                  "dws.user_active_m",
+                  "dws.user_active_valid_d",
+                  "chart.growth_core_dau"
+                ]
+              },
+              "description": null,
+              "tags": [],
+              "field_aliases": {},
+              "field_roles": {},
+              "primary_keys": [
+                "dt",
+                "platform",
+                "channel"
+              ],
+              "main_table": "dws_user_active_m",
+              "heat_30d": 2500,
+              "ref_count": 30,
+              "is_summary_dashboard": false,
+              "is_strict": null,
+              "metric_ids": [],
+              "supported_dims": [],
+              "cube_filters": {},
+              "sql_rules": [],
+              "knowledge_docs": [],
+              "domains": []
+            },
+            "evidence_ids": [],
+            "found_by": [
+              "omni_discovery"
+            ],
+            "channels": [
+              "bi",
+              "knowledge:graph",
+              "knowledge:vector"
+            ],
+            "retrieval_score": 0.9
+          },
+          {
+            "asset_id": "chart.growth_core_dau",
+            "name": "Growth core board: DAU",
+            "asset_type": "chart",
+            "meta": {
+              "grain": "day",
+              "partition_field": "dt",
+              "partition_latest": "2026-11-23",
+              "fields": [],
+              "owner": null,
+              "permission_scope": "public",
+              "extra": {},
+              "description": null,
+              "tags": [],
+              "field_aliases": {},
+              "field_roles": {},
+              "primary_keys": [],
+              "main_table": null,
+              "heat_30d": 4000,
+              "ref_count": 60,
+              "is_summary_dashboard": false,
+              "is_strict": false,
+              "metric_ids": [
+                "DAU"
+              ],
+              "supported_dims": [
+                "platform",
+                "channel"
+              ],
+              "cube_filters": {},
+              "sql_rules": [],
+              "knowledge_docs": [],
+              "domains": []
+            },
+            "evidence_ids": [],
+            "found_by": [
+              "omni_discovery"
+            ],
+            "channels": [
+              "bi"
+            ],
+            "retrieval_score": 0.6
+          }
+        ],
+        "evidences": [
+          {
+            "id": "ev_bc43a0cb",
+            "asset_id": "app.user_active_d",
+            "kind": "grain",
+            "statement": "App-layer user activity (daily) grain=day",
+            "value": "day",
+            "role": "omni_discovery",
+            "source": "bi_asset",
+            "confidence": 0.7,
+            "subject": ""
+          },
+          {
+            "id": "ev_5121f81a",
+            "asset_id": "dws.user_active_d",
+            "kind": "grain",
+            "statement": "User daily-active detail grain=day",
+            "value": "day",
+            "role": "omni_discovery",
+            "source": "bi_asset",
+            "confidence": 0.7,
+            "subject": ""
+          },
+          {
+            "id": "ev_0ad98be1",
+            "asset_id": "dws.user_active_valid_d",
+            "kind": "grain",
+            "statement": "Valid daily-active detail grain=day",
+            "value": "day",
+            "role": "omni_discovery",
+            "source": "bi_asset",
+            "confidence": 0.7,
+            "subject": ""
+          },
+          {
+            "id": "ev_e4300a61",
+            "asset_id": "dws.user_active_m",
+            "kind": "grain",
+            "statement": "User monthly-active summary grain=month",
+            "value": "month",
+            "role": "omni_discovery",
+            "source": "bi_asset",
+            "confidence": 0.7,
+            "subject": ""
+          },
+          {
+            "id": "ev_d0ac1ff4",
+            "asset_id": "chart.growth_core_dau",
+            "kind": "grain",
+            "statement": "Growth core board: DAU grain=day",
+            "value": "day",
+            "role": "omni_discovery",
+            "source": "bi_asset",
+            "confidence": 0.7,
+            "subject": ""
+          },
+          {
+            "id": "ev_39853bf7",
+            "asset_id": "app.user_active_d",
+            "kind": "usage",
+            "statement": "Lineage search found App-layer user activity (daily)",
+            "value": null,
+            "role": "omni_discovery",
+            "source": "graph",
+            "confidence": 0.6,
+            "subject": ""
+          },
+          {
+            "id": "ev_9f8bb899",
+            "asset_id": "dws.user_active_d",
+            "kind": "usage",
+            "statement": "Lineage search found User daily-active detail",
+            "value": null,
+            "role": "omni_discovery",
+            "source": "graph",
+            "confidence": 0.6,
+            "subject": ""
+          },
+          {
+            "id": "ev_d5b75e2e",
+            "asset_id": "dws.user_active_valid_d",
+            "kind": "usage",
+            "statement": "Lineage search found Valid daily-active detail",
+            "value": null,
+            "role": "omni_discovery",
+            "source": "graph",
+            "confidence": 0.6,
+            "subject": ""
+          },
+          {
+            "id": "ev_88fb14cb",
+            "asset_id": "dws.user_active_m",
+            "kind": "usage",
+            "statement": "Lineage search found User monthly-active summary",
+            "value": null,
+            "role": "omni_discovery",
+            "source": "graph",
+            "confidence": 0.6,
+            "subject": ""
+          },
+          {
+            "id": "ev_e496dc11",
+            "asset_id": "app.user_active_d",
+            "kind": "caliber",
+            "statement": "Daily active users, deduplicated by user_id; caliber = any app launch that day",
+            "value": "Daily active users, deduplicated by user_id; caliber = any app launch that day",
+            "role": "omni_discovery",
+            "source": "knowledge_hybrid",
+            "confidence": 1.0,
+            "subject": ""
+          },
+          {
+            "id": "ev_2a166245",
+            "asset_id": "dws.user_active_d",
+            "kind": "caliber",
+            "statement": "Daily active users, deduplicated by user_id; caliber = any app launch that day",
+            "value": "Daily active users, deduplicated by user_id; caliber = any app launch that day",
+            "role": "omni_discovery",
+            "source": "knowledge_hybrid",
+            "confidence": 1.0,
+            "subject": ""
+          },
+          {
+            "id": "ev_7dba8692",
+            "asset_id": "dws.user_active_m",
+            "kind": "caliber",
+            "statement": "Daily active users, deduplicated by user_id; caliber = any app launch that day",
+            "value": "Daily active users, deduplicated by user_id; caliber = any app launch that day",
+            "role": "omni_discovery",
+            "source": "knowledge_hybrid",
+            "confidence": 1.0,
+            "subject": ""
+          },
+          {
+            "id": "ev_0018fa78",
+            "asset_id": "app.user_active_d",
+            "kind": "freshness",
+            "statement": "App-layer user activity (daily) latest partition: 2026-11-23",
+            "value": "2026-11-23",
+            "role": "omni_discovery",
+            "source": "partition_meta",
+            "confidence": 0.6,
+            "subject": ""
+          },
+          {
+            "id": "ev_cf8ba1ff",
+            "asset_id": "dws.user_active_d",
+            "kind": "freshness",
+            "statement": "User daily-active detail latest partition: 2026-11-23",
+            "value": "2026-11-23",
+            "role": "omni_discovery",
+            "source": "partition_meta",
+            "confidence": 0.6,
+            "subject": ""
+          },
+          {
+            "id": "ev_be11b4a9",
+            "asset_id": "dws.user_active_valid_d",
+            "kind": "freshness",
+            "statement": "Valid daily-active detail latest partition: 2026-11-23",
+            "value": "2026-11-23",
+            "role": "omni_discovery",
+            "source": "partition_meta",
+            "confidence": 0.6,
+            "subject": ""
+          },
+          {
+            "id": "ev_63c6ba2c",
+            "asset_id": "dws.user_active_m",
+            "kind": "freshness",
+            "statement": "User monthly-active summary latest partition: 2026-11-23",
+            "value": "2026-11-23",
+            "role": "omni_discovery",
+            "source": "partition_meta",
+            "confidence": 0.6,
+            "subject": ""
+          },
+          {
+            "id": "ev_0d576b1a",
+            "asset_id": "chart.growth_core_dau",
+            "kind": "freshness",
+            "statement": "Growth core board: DAU latest partition: 2026-11-23",
+            "value": "2026-11-23",
+            "role": "omni_discovery",
+            "source": "partition_meta",
+            "confidence": 0.6,
+            "subject": ""
+          },
+          {
+            "id": "ev_e2f2e19e",
+            "asset_id": "app.user_active_d",
+            "kind": "field",
+            "statement": "App-layer user activity (daily) supports dimensions ['platform']",
+            "value": [
+              "platform"
+            ],
+            "role": "omni_discovery",
+            "source": "bi_asset",
+            "confidence": 0.6,
+            "subject": ""
+          },
+          {
+            "id": "ev_b988d317",
+            "asset_id": "dws.user_active_d",
+            "kind": "field",
+            "statement": "User daily-active detail supports dimensions ['platform']",
+            "value": [
+              "platform"
+            ],
+            "role": "omni_discovery",
+            "source": "bi_asset",
+            "confidence": 0.6,
+            "subject": ""
+          },
+          {
+            "id": "ev_a9d0c10f",
+            "asset_id": "dws.user_active_valid_d",
+            "kind": "field",
+            "statement": "Valid daily-active detail supports dimensions ['platform']",
+            "value": [
+              "platform"
+            ],
+            "role": "omni_discovery",
+            "source": "bi_asset",
+            "confidence": 0.6,
+            "subject": ""
+          },
+          {
+            "id": "ev_12dbbe26",
+            "asset_id": "dws.user_active_m",
+            "kind": "field",
+            "statement": "User monthly-active summary supports dimensions ['platform']",
+            "value": [
+              "platform"
+            ],
+            "role": "omni_discovery",
+            "source": "bi_asset",
+            "confidence": 0.6,
+            "subject": ""
+          },
+          {
+            "id": "ev_0fe42a02",
+            "asset_id": "chart.growth_core_dau",
+            "kind": "field",
+            "statement": "Growth core board: DAU supports dimensions ['platform']",
+            "value": [
+              "platform"
+            ],
+            "role": "omni_discovery",
+            "source": "bi_asset",
+            "confidence": 0.6,
+            "subject": ""
+          },
+          {
+            "id": "ev_94306d77",
+            "asset_id": "app.user_active_d",
+            "kind": "other",
+            "statement": "Fields shared with User daily-active detail: ['channel', 'dau', 'dt', 'platform']",
+            "value": [
+              "channel",
+              "dau",
+              "dt",
+              "platform"
+            ],
+            "role": "omni_discovery",
+            "source": "cross_check",
+            "confidence": 0.7,
+            "subject": ""
+          },
+          {
+            "id": "ev_cdbb5562",
+            "asset_id": "dws.user_active_d",
+            "kind": "other",
+            "statement": "Fields shared with App-layer user activity (daily): ['channel', 'dau', 'dt', 'platform']",
+            "value": [
+              "channel",
+              "dau",
+              "dt",
+              "platform"
+            ],
+            "role": "omni_discovery",
+            "source": "cross_check",
+            "confidence": 0.7,
+            "subject": ""
+          },
+          {
+            "id": "ev_5a00955b",
+            "asset_id": "app.user_active_d",
+            "kind": "other",
+            "statement": "Fields shared with User monthly-active summary: ['channel', 'dau', 'dt', 'platform']",
+            "value": [
+              "channel",
+              "dau",
+              "dt",
+              "platform"
+            ],
+            "role": "omni_discovery",
+            "source": "cross_check",
+            "confidence": 0.7,
+            "subject": ""
+          },
+          {
+            "id": "ev_ef68b5d9",
+            "asset_id": "dws.user_active_m",
+            "kind": "other",
+            "statement": "Fields shared with App-layer user activity (daily): ['channel', 'dau', 'dt', 'platform']",
+            "value": [
+              "channel",
+              "dau",
+              "dt",
+              "platform"
+            ],
+            "role": "omni_discovery",
+            "source": "cross_check",
+            "confidence": 0.7,
+            "subject": ""
+          },
+          {
+            "id": "ev_b07bc8d4",
+            "asset_id": "dws.user_active_d",
+            "kind": "other",
+            "statement": "Fields shared with User monthly-active summary: ['channel', 'dau', 'dt', 'platform']",
+            "value": [
+              "channel",
+              "dau",
+              "dt",
+              "platform"
+            ],
+            "role": "omni_discovery",
+            "source": "cross_check",
+            "confidence": 0.7,
+            "subject": ""
+          },
+          {
+            "id": "ev_2aac331f",
+            "asset_id": "dws.user_active_m",
+            "kind": "other",
+            "statement": "Fields shared with User daily-active detail: ['channel', 'dau', 'dt', 'platform']",
+            "value": [
+              "channel",
+              "dau",
+              "dt",
+              "platform"
+            ],
+            "role": "omni_discovery",
+            "source": "cross_check",
+            "confidence": 0.7,
+            "subject": ""
+          }
+        ],
+        "asks": [],
+        "replies": [],
+        "elapsed_ms": 4
+      },
+      {
+        "node_id": "omni_discovery@CTR",
+        "role": "omni_discovery",
+        "status": "ok",
+        "error": "",
+        "candidates": [
+          {
+            "asset_id": "dws.ad_ctr_m",
+            "name": "Ad CTR monthly table",
+            "asset_type": "table",
+            "meta": {
+              "grain": "month",
+              "partition_field": "dt",
+              "partition_latest": "2026-11-23",
+              "fields": [
+                "dt",
+                "platform",
+                "ctr"
+              ],
+              "owner": null,
+              "permission_scope": "public",
+              "extra": {
+                "lineage_seeds": [
+                  "dws.ad_ctr_m",
+                  "dws.ad_ctr_d",
+                  "app.ad_perf_board_d",
+                  "dws.ad_ctr_h",
+                  "dwd.ad_click_log"
+                ]
+              },
+              "description": null,
+              "tags": [],
+              "field_aliases": {},
+              "field_roles": {},
+              "primary_keys": [
+                "dt",
+                "platform"
+              ],
+              "main_table": "dws_ad_ctr_m",
+              "heat_30d": 1800,
+              "ref_count": 25,
+              "is_summary_dashboard": false,
+              "is_strict": null,
+              "metric_ids": [],
+              "supported_dims": [],
+              "cube_filters": {},
+              "sql_rules": [],
+              "knowledge_docs": [],
+              "domains": []
+            },
+            "evidence_ids": [],
+            "found_by": [
+              "omni_discovery"
+            ],
+            "channels": [
+              "bi",
+              "knowledge:graph",
+              "knowledge:vector"
+            ],
+            "retrieval_score": 0.97
+          },
+          {
+            "asset_id": "dws.ad_ctr_d",
+            "name": "Ad CTR / conversion daily table",
+            "asset_type": "table",
+            "meta": {
+              "grain": "day",
+              "partition_field": "dt",
+              "partition_latest": "2026-11-23",
+              "fields": [
+                "dt",
+                "platform",
+                "ctr",
+                "cvr"
+              ],
+              "owner": null,
+              "permission_scope": "public",
+              "extra": {
+                "lineage_seeds": [
+                  "dws.ad_ctr_m",
+                  "dws.ad_ctr_d",
+                  "app.ad_perf_board_d",
+                  "dws.ad_ctr_h",
+                  "dwd.ad_click_log"
+                ]
+              },
+              "description": null,
+              "tags": [],
+              "field_aliases": {},
+              "field_roles": {},
+              "primary_keys": [
+                "dt",
+                "platform"
+              ],
+              "main_table": "dws_ad_ctr_d",
+              "heat_30d": 5200,
+              "ref_count": 70,
+              "is_summary_dashboard": false,
+              "is_strict": null,
+              "metric_ids": [],
+              "supported_dims": [],
+              "cube_filters": {},
+              "sql_rules": [],
+              "knowledge_docs": [],
+              "domains": []
+            },
+            "evidence_ids": [],
+            "found_by": [
+              "omni_discovery"
+            ],
+            "channels": [
+              "bi",
+              "knowledge:graph"
+            ],
+            "retrieval_score": 0.6
+          },
+          {
+            "asset_id": "app.ad_perf_board_d",
+            "name": "App-layer ad performance board (daily)",
+            "asset_type": "table",
+            "meta": {
+              "grain": "day",
+              "partition_field": "dt",
+              "partition_latest": "2026-11-23",
+              "fields": [
+                "dt",
+                "platform",
+                "ctr",
+                "impressions",
+                "clicks"
+              ],
+              "owner": null,
+              "permission_scope": "public",
+              "extra": {
+                "lineage_seeds": [
+                  "dws.ad_ctr_m",
+                  "dws.ad_ctr_d",
+                  "app.ad_perf_board_d",
+                  "dws.ad_ctr_h",
+                  "dwd.ad_click_log"
+                ]
+              },
+              "description": "Certified ad performance board",
+              "tags": [],
+              "field_aliases": {},
+              "field_roles": {},
+              "primary_keys": [
+                "dt",
+                "platform"
+              ],
+              "main_table": "app_ad_perf_board_d",
+              "heat_30d": 7600,
+              "ref_count": 110,
+              "is_summary_dashboard": false,
+              "is_strict": null,
+              "metric_ids": [],
+              "supported_dims": [],
+              "cube_filters": {},
+              "sql_rules": [],
+              "knowledge_docs": [],
+              "domains": []
+            },
+            "evidence_ids": [],
+            "found_by": [
+              "omni_discovery"
+            ],
+            "channels": [
+              "bi",
+              "knowledge:graph"
+            ],
+            "retrieval_score": 0.6
+          },
+          {
+            "asset_id": "dws.ad_ctr_h",
+            "name": "Ad CTR hourly table",
+            "asset_type": "table",
+            "meta": {
+              "grain": "hour",
+              "partition_field": "dt",
+              "partition_latest": "2026-11-23",
+              "fields": [
+                "dt",
+                "hour",
+                "platform",
+                "ctr"
+              ],
+              "owner": null,
+              "permission_scope": "public",
+              "extra": {
+                "lineage_seeds": [
+                  "dws.ad_ctr_m",
+                  "dws.ad_ctr_d",
+                  "app.ad_perf_board_d",
+                  "dws.ad_ctr_h",
+                  "dwd.ad_click_log"
+                ]
+              },
+              "description": null,
+              "tags": [],
+              "field_aliases": {},
+              "field_roles": {},
+              "primary_keys": [
+                "dt",
+                "hour",
+                "platform"
+              ],
+              "main_table": "dws_ad_ctr_h",
+              "heat_30d": 900,
+              "ref_count": 12,
+              "is_summary_dashboard": false,
+              "is_strict": null,
+              "metric_ids": [],
+              "supported_dims": [],
+              "cube_filters": {},
+              "sql_rules": [],
+              "knowledge_docs": [],
+              "domains": []
+            },
+            "evidence_ids": [],
+            "found_by": [
+              "omni_discovery"
+            ],
+            "channels": [
+              "bi",
+              "knowledge:graph"
+            ],
+            "retrieval_score": 0.6
+          },
+          {
+            "asset_id": "dwd.ad_click_log",
+            "name": "Ad click detail log",
+            "asset_type": "table",
+            "meta": {
+              "grain": "day",
+              "partition_field": "dt",
+              "partition_latest": "2026-11-23",
+              "fields": [
+                "dt",
+                "ad_id",
+                "platform",
+                "is_click"
+              ],
+              "owner": null,
+              "permission_scope": "public",
+              "extra": {
+                "lineage_seeds": [
+                  "dws.ad_ctr_m",
+                  "dws.ad_ctr_d",
+                  "app.ad_perf_board_d",
+                  "dws.ad_ctr_h",
+                  "dwd.ad_click_log"
+                ]
+              },
+              "description": null,
+              "tags": [],
+              "field_aliases": {},
+              "field_roles": {},
+              "primary_keys": [],
+              "main_table": "dwd_ad_click_log",
+              "heat_30d": 400,
+              "ref_count": 8,
+              "is_summary_dashboard": false,
+              "is_strict": null,
+              "metric_ids": [],
+              "supported_dims": [],
+              "cube_filters": {},
+              "sql_rules": [],
+              "knowledge_docs": [],
+              "domains": []
+            },
+            "evidence_ids": [],
+            "found_by": [
+              "omni_discovery"
+            ],
+            "channels": [
+              "bi",
+              "knowledge:graph"
+            ],
+            "retrieval_score": 0.6
+          },
+          {
+            "asset_id": "chart.ad_dashboard_ctr",
+            "name": "Ad dashboard: CTR trend",
+            "asset_type": "chart",
+            "meta": {
+              "grain": "day",
+              "partition_field": "dt",
+              "partition_latest": "2026-11-23",
+              "fields": [],
+              "owner": null,
+              "permission_scope": "public",
+              "extra": {},
+              "description": null,
+              "tags": [],
+              "field_aliases": {},
+              "field_roles": {},
+              "primary_keys": [],
+              "main_table": null,
+              "heat_30d": 3000,
+              "ref_count": 40,
+              "is_summary_dashboard": false,
+              "is_strict": false,
+              "metric_ids": [
+                "CTR"
+              ],
+              "supported_dims": [
+                "platform"
+              ],
+              "cube_filters": {},
+              "sql_rules": [],
+              "knowledge_docs": [],
+              "domains": []
+            },
+            "evidence_ids": [],
+            "found_by": [
+              "omni_discovery"
+            ],
+            "channels": [
+              "bi"
+            ],
+            "retrieval_score": 0.6
+          }
+        ],
+        "evidences": [
+          {
+            "id": "ev_be0bdc95",
+            "asset_id": "dws.ad_ctr_m",
+            "kind": "grain",
+            "statement": "Ad CTR monthly table grain=month",
+            "value": "month",
+            "role": "omni_discovery",
+            "source": "bi_asset",
+            "confidence": 0.7,
+            "subject": ""
+          },
+          {
+            "id": "ev_90ea4271",
+            "asset_id": "dws.ad_ctr_d",
+            "kind": "grain",
+            "statement": "Ad CTR / conversion daily table grain=day",
+            "value": "day",
+            "role": "omni_discovery",
+            "source": "bi_asset",
+            "confidence": 0.7,
+            "subject": ""
+          },
+          {
+            "id": "ev_bdcfd6e1",
+            "asset_id": "app.ad_perf_board_d",
+            "kind": "grain",
+            "statement": "App-layer ad performance board (daily) grain=day",
+            "value": "day",
+            "role": "omni_discovery",
+            "source": "bi_asset",
+            "confidence": 0.7,
+            "subject": ""
+          },
+          {
+            "id": "ev_b699a7dc",
+            "asset_id": "dws.ad_ctr_h",
+            "kind": "grain",
+            "statement": "Ad CTR hourly table grain=hour",
+            "value": "hour",
+            "role": "omni_discovery",
+            "source": "bi_asset",
+            "confidence": 0.7,
+            "subject": ""
+          },
+          {
+            "id": "ev_2d88a631",
+            "asset_id": "dwd.ad_click_log",
+            "kind": "grain",
+            "statement": "Ad click detail log grain=day",
+            "value": "day",
+            "role": "omni_discovery",
+            "source": "bi_asset",
+            "confidence": 0.7,
+            "subject": ""
+          },
+          {
+            "id": "ev_f311cc86",
+            "asset_id": "chart.ad_dashboard_ctr",
+            "kind": "grain",
+            "statement": "Ad dashboard: CTR trend grain=day",
+            "value": "day",
+            "role": "omni_discovery",
+            "source": "bi_asset",
+            "confidence": 0.7,
+            "subject": ""
+          },
+          {
+            "id": "ev_693ed4b6",
+            "asset_id": "dws.ad_ctr_m",
+            "kind": "usage",
+            "statement": "Lineage search found Ad CTR monthly table",
+            "value": null,
+            "role": "omni_discovery",
+            "source": "graph",
+            "confidence": 0.6,
+            "subject": ""
+          },
+          {
+            "id": "ev_805aeb4d",
+            "asset_id": "dws.ad_ctr_d",
+            "kind": "usage",
+            "statement": "Lineage search found Ad CTR / conversion daily table",
+            "value": null,
+            "role": "omni_discovery",
+            "source": "graph",
+            "confidence": 0.6,
+            "subject": ""
+          },
+          {
+            "id": "ev_4299393f",
+            "asset_id": "app.ad_perf_board_d",
+            "kind": "usage",
+            "statement": "Lineage search found App-layer ad performance board (daily)",
+            "value": null,
+            "role": "omni_discovery",
+            "source": "graph",
+            "confidence": 0.6,
+            "subject": ""
+          },
+          {
+            "id": "ev_9001f6e9",
+            "asset_id": "dws.ad_ctr_h",
+            "kind": "usage",
+            "statement": "Lineage search found Ad CTR hourly table",
+            "value": null,
+            "role": "omni_discovery",
+            "source": "graph",
+            "confidence": 0.6,
+            "subject": ""
+          },
+          {
+            "id": "ev_b91297a7",
+            "asset_id": "dwd.ad_click_log",
+            "kind": "usage",
+            "statement": "Lineage search found Ad click detail log",
+            "value": null,
+            "role": "omni_discovery",
+            "source": "graph",
+            "confidence": 0.6,
+            "subject": ""
+          },
+          {
+            "id": "ev_9d69d37e",
+            "asset_id": "dws.ad_ctr_m",
+            "kind": "caliber",
+            "statement": "Click-through rate = clicks / impressions",
+            "value": "Click-through rate = clicks / impressions",
+            "role": "omni_discovery",
+            "source": "knowledge_hybrid",
+            "confidence": 1.0,
+            "subject": ""
+          },
+          {
+            "id": "ev_2eb66bff",
+            "asset_id": "dws.ad_ctr_m",
+            "kind": "freshness",
+            "statement": "Ad CTR monthly table latest partition: 2026-11-23",
+            "value": "2026-11-23",
+            "role": "omni_discovery",
+            "source": "partition_meta",
+            "confidence": 0.6,
+            "subject": ""
+          },
+          {
+            "id": "ev_1dc10132",
+            "asset_id": "dws.ad_ctr_d",
+            "kind": "freshness",
+            "statement": "Ad CTR / conversion daily table latest partition: 2026-11-23",
+            "value": "2026-11-23",
+            "role": "omni_discovery",
+            "source": "partition_meta",
+            "confidence": 0.6,
+            "subject": ""
+          },
+          {
+            "id": "ev_90916821",
+            "asset_id": "app.ad_perf_board_d",
+            "kind": "freshness",
+            "statement": "App-layer ad performance board (daily) latest partition: 2026-11-23",
+            "value": "2026-11-23",
+            "role": "omni_discovery",
+            "source": "partition_meta",
+            "confidence": 0.6,
+            "subject": ""
+          },
+          {
+            "id": "ev_1722c6c0",
+            "asset_id": "dws.ad_ctr_h",
+            "kind": "freshness",
+            "statement": "Ad CTR hourly table latest partition: 2026-11-23",
+            "value": "2026-11-23",
+            "role": "omni_discovery",
+            "source": "partition_meta",
+            "confidence": 0.6,
+            "subject": ""
+          },
+          {
+            "id": "ev_48bec867",
+            "asset_id": "dwd.ad_click_log",
+            "kind": "freshness",
+            "statement": "Ad click detail log latest partition: 2026-11-23",
+            "value": "2026-11-23",
+            "role": "omni_discovery",
+            "source": "partition_meta",
+            "confidence": 0.6,
+            "subject": ""
+          },
+          {
+            "id": "ev_9f10a87e",
+            "asset_id": "chart.ad_dashboard_ctr",
+            "kind": "freshness",
+            "statement": "Ad dashboard: CTR trend latest partition: 2026-11-23",
+            "value": "2026-11-23",
+            "role": "omni_discovery",
+            "source": "partition_meta",
+            "confidence": 0.6,
+            "subject": ""
+          },
+          {
+            "id": "ev_1faf40ed",
+            "asset_id": "dws.ad_ctr_m",
+            "kind": "field",
+            "statement": "Ad CTR monthly table supports dimensions ['platform']",
+            "value": [
+              "platform"
+            ],
+            "role": "omni_discovery",
+            "source": "bi_asset",
+            "confidence": 0.6,
+            "subject": ""
+          },
+          {
+            "id": "ev_52533798",
+            "asset_id": "dws.ad_ctr_d",
+            "kind": "field",
+            "statement": "Ad CTR / conversion daily table supports dimensions ['platform']",
+            "value": [
+              "platform"
+            ],
+            "role": "omni_discovery",
+            "source": "bi_asset",
+            "confidence": 0.6,
+            "subject": ""
+          },
+          {
+            "id": "ev_a2c5f010",
+            "asset_id": "app.ad_perf_board_d",
+            "kind": "field",
+            "statement": "App-layer ad performance board (daily) supports dimensions ['platform']",
+            "value": [
+              "platform"
+            ],
+            "role": "omni_discovery",
+            "source": "bi_asset",
+            "confidence": 0.6,
+            "subject": ""
+          },
+          {
+            "id": "ev_905a88f8",
+            "asset_id": "dws.ad_ctr_h",
+            "kind": "field",
+            "statement": "Ad CTR hourly table supports dimensions ['platform']",
+            "value": [
+              "platform"
+            ],
+            "role": "omni_discovery",
+            "source": "bi_asset",
+            "confidence": 0.6,
+            "subject": ""
+          },
+          {
+            "id": "ev_60f81c8e",
+            "asset_id": "dwd.ad_click_log",
+            "kind": "field",
+            "statement": "Ad click detail log supports dimensions ['platform']",
+            "value": [
+              "platform"
+            ],
+            "role": "omni_discovery",
+            "source": "bi_asset",
+            "confidence": 0.6,
+            "subject": ""
+          },
+          {
+            "id": "ev_b42e9252",
+            "asset_id": "chart.ad_dashboard_ctr",
+            "kind": "field",
+            "statement": "Ad dashboard: CTR trend supports dimensions ['platform']",
+            "value": [
+              "platform"
+            ],
+            "role": "omni_discovery",
+            "source": "bi_asset",
+            "confidence": 0.6,
+            "subject": ""
+          },
+          {
+            "id": "ev_b607d77d",
+            "asset_id": "dws.ad_ctr_m",
+            "kind": "other",
+            "statement": "Fields shared with Ad CTR / conversion daily table: ['ctr', 'dt', 'platform']",
+            "value": [
+              "ctr",
+              "dt",
+              "platform"
+            ],
+            "role": "omni_discovery",
+            "source": "cross_check",
+            "confidence": 0.7,
+            "subject": ""
+          },
+          {
+            "id": "ev_635870e6",
+            "asset_id": "dws.ad_ctr_d",
+            "kind": "other",
+            "statement": "Fields shared with Ad CTR monthly table: ['ctr', 'dt', 'platform']",
+            "value": [
+              "ctr",
+              "dt",
+              "platform"
+            ],
+            "role": "omni_discovery",
+            "source": "cross_check",
+            "confidence": 0.7,
+            "subject": ""
+          },
+          {
+            "id": "ev_930d2a89",
+            "asset_id": "dws.ad_ctr_m",
+            "kind": "other",
+            "statement": "Fields shared with App-layer ad performance board (daily): ['ctr', 'dt', 'platform']",
+            "value": [
+              "ctr",
+              "dt",
+              "platform"
+            ],
+            "role": "omni_discovery",
+            "source": "cross_check",
+            "confidence": 0.7,
+            "subject": ""
+          },
+          {
+            "id": "ev_5e50d0ef",
+            "asset_id": "app.ad_perf_board_d",
+            "kind": "other",
+            "statement": "Fields shared with Ad CTR monthly table: ['ctr', 'dt', 'platform']",
+            "value": [
+              "ctr",
+              "dt",
+              "platform"
+            ],
+            "role": "omni_discovery",
+            "source": "cross_check",
+            "confidence": 0.7,
+            "subject": ""
+          },
+          {
+            "id": "ev_62689c5a",
+            "asset_id": "dws.ad_ctr_d",
+            "kind": "other",
+            "statement": "Fields shared with App-layer ad performance board (daily): ['ctr', 'dt', 'platform']",
+            "value": [
+              "ctr",
+              "dt",
+              "platform"
+            ],
+            "role": "omni_discovery",
+            "source": "cross_check",
+            "confidence": 0.7,
+            "subject": ""
+          },
+          {
+            "id": "ev_2332708b",
+            "asset_id": "app.ad_perf_board_d",
+            "kind": "other",
+            "statement": "Fields shared with Ad CTR / conversion daily table: ['ctr', 'dt', 'platform']",
+            "value": [
+              "ctr",
+              "dt",
+              "platform"
+            ],
+            "role": "omni_discovery",
+            "source": "cross_check",
+            "confidence": 0.7,
+            "subject": ""
+          }
+        ],
+        "asks": [],
+        "replies": [],
+        "elapsed_ms": 4
+      }
+    ],
+    "board": [
+      {
+        "seq": 1,
+        "author": "omni_discovery@DAU",
+        "kind": "claim",
+        "topic": "assets:DAU",
+        "payload": {},
+        "confidence": 1.0
+      },
+      {
+        "seq": 2,
+        "author": "omni_discovery@DAU",
+        "kind": "finding",
+        "topic": "assets:DAU",
+        "payload": {
+          "card_id": "card_3ade00eb",
+          "assets": 5
+        },
+        "confidence": 0.6867
+      },
+      {
+        "seq": 3,
+        "author": "omni_discovery@CTR",
+        "kind": "claim",
+        "topic": "assets:CTR",
+        "payload": {},
+        "confidence": 1.0
+      },
+      {
+        "seq": 4,
+        "author": "omni_discovery@CTR",
+        "kind": "finding",
+        "topic": "assets:CTR",
+        "payload": {
+          "card_id": "card_73c6a89b",
+          "assets": 6
+        },
+        "confidence": 0.7233
+      },
+      {
+        "seq": 5,
+        "author": "omni_discovery@DAU",
+        "kind": "claim",
+        "topic": "lineage:DAU",
+        "payload": {},
+        "confidence": 1.0
+      },
+      {
+        "seq": 6,
+        "author": "omni_discovery@DAU",
+        "kind": "finding",
+        "topic": "lineage:DAU",
+        "payload": {
+          "card_id": "card_a4e2e5c9",
+          "assets": 4
+        },
+        "confidence": 0.5562
+      },
+      {
+        "seq": 7,
+        "author": "omni_discovery@DAU",
+        "kind": "claim",
+        "topic": "caliber:DAU",
+        "payload": {},
+        "confidence": 1.0
+      },
+      {
+        "seq": 8,
+        "author": "omni_discovery@CTR",
+        "kind": "claim",
+        "topic": "lineage:CTR",
+        "payload": {},
+        "confidence": 1.0
+      },
+      {
+        "seq": 9,
+        "author": "omni_discovery@CTR",
+        "kind": "finding",
+        "topic": "lineage:CTR",
+        "payload": {
+          "card_id": "card_e8f3e373",
+          "assets": 5
+        },
+        "confidence": 0.5859
+      },
+      {
+        "seq": 10,
+        "author": "omni_discovery@CTR",
+        "kind": "claim",
+        "topic": "caliber:CTR",
+        "payload": {},
+        "confidence": 1.0
+      },
+      {
+        "seq": 11,
+        "author": "omni_discovery@DAU",
+        "kind": "finding",
+        "topic": "caliber:DAU",
+        "payload": {
+          "card_id": "card_46cff044",
+          "assets": 3
+        },
+        "confidence": 1.0
+      },
+      {
+        "seq": 12,
+        "author": "omni_discovery@CTR",
+        "kind": "finding",
+        "topic": "caliber:CTR",
+        "payload": {
+          "card_id": "card_a375c38a",
+          "assets": 1
+        },
+        "confidence": 1.0
+      }
+    ],
+    "raw_candidate_count": 11,
+    "dedup_removed": 0,
+    "cards": [
+      {
+        "id": "card_3ade00eb",
+        "key": "assets:DAU",
+        "kind": "assets",
+        "subject": "DAU",
+        "author": "omni_discovery@DAU",
+        "asset_ids": [
+          "app.user_active_d",
+          "dws.user_active_d",
+          "dws.user_active_valid_d",
+          "dws.user_active_m",
+          "chart.growth_core_dau"
+        ],
+        "evidence_ids": [
+          "ev_bc43a0cb",
+          "ev_5121f81a",
+          "ev_0ad98be1",
+          "ev_e4300a61",
+          "ev_d0ac1ff4"
+        ],
+        "missing_inputs": {},
+        "entities": [],
+        "seeds": [],
+        "summary": "The BI search for DAU returned 5 assets, including app.user_active_d, dws.user_active_d, dws.user_active_valid_d",
+        "confidence": 0.6867,
+        "domains": [
+          "community"
+        ],
+        "channels": [
+          "bi"
+        ],
+        "seq": 1,
+        "reuse_count": 1
+      },
+      {
+        "id": "card_73c6a89b",
+        "key": "assets:CTR",
+        "kind": "assets",
+        "subject": "CTR",
+        "author": "omni_discovery@CTR",
+        "asset_ids": [
+          "dws.ad_ctr_m",
+          "dws.ad_ctr_d",
+          "app.ad_perf_board_d",
+          "dws.ad_ctr_h",
+          "dwd.ad_click_log",
+          "chart.ad_dashboard_ctr"
+        ],
+        "evidence_ids": [
+          "ev_be0bdc95",
+          "ev_90ea4271",
+          "ev_bdcfd6e1",
+          "ev_b699a7dc",
+          "ev_2d88a631",
+          "ev_f311cc86"
+        ],
+        "missing_inputs": {},
+        "entities": [],
+        "seeds": [],
+        "summary": "The BI search for CTR returned 6 assets, including dws.ad_ctr_m, dws.ad_ctr_d, app.ad_perf_board_d",
+        "confidence": 0.7233,
+        "domains": [
+          "community"
+        ],
+        "channels": [
+          "bi"
+        ],
+        "seq": 2,
+        "reuse_count": 1
+      },
+      {
+        "id": "card_a4e2e5c9",
+        "key": "lineage:DAU",
+        "kind": "lineage",
+        "subject": "DAU",
+        "author": "omni_discovery@DAU",
+        "asset_ids": [
+          "app.user_active_d",
+          "dws.user_active_d",
+          "dws.user_active_valid_d",
+          "dws.user_active_m"
+        ],
+        "evidence_ids": [
+          "ev_39853bf7",
+          "ev_9f8bb899",
+          "ev_d5b75e2e",
+          "ev_88fb14cb"
+        ],
+        "missing_inputs": {},
+        "entities": [],
+        "seeds": [
+          "app.user_active_d",
+          "dws.user_active_d",
+          "dws.user_active_m",
+          "dws.user_active_valid_d",
+          "chart.growth_core_dau"
+        ],
+        "summary": "Lineage expansion for DAU returned 4 related assets (seeds: ['app.user_active_d', 'dws.user_active_d', 'dws.user_active_m', 'dws.user_active_valid_d', 'chart.growth_core_dau'])",
+        "confidence": 0.5562,
+        "domains": [
+          "community"
+        ],
+        "channels": [
+          "knowledge:graph"
+        ],
+        "seq": 3,
+        "reuse_count": 0
+      },
+      {
+        "id": "card_e8f3e373",
+        "key": "lineage:CTR",
+        "kind": "lineage",
+        "subject": "CTR",
+        "author": "omni_discovery@CTR",
+        "asset_ids": [
+          "dws.ad_ctr_m",
+          "dws.ad_ctr_d",
+          "app.ad_perf_board_d",
+          "dws.ad_ctr_h",
+          "dwd.ad_click_log"
+        ],
+        "evidence_ids": [
+          "ev_693ed4b6",
+          "ev_805aeb4d",
+          "ev_4299393f",
+          "ev_9001f6e9",
+          "ev_b91297a7"
+        ],
+        "missing_inputs": {},
+        "entities": [],
+        "seeds": [
+          "dws.ad_ctr_m",
+          "dws.ad_ctr_d",
+          "app.ad_perf_board_d",
+          "dws.ad_ctr_h",
+          "dwd.ad_click_log"
+        ],
+        "summary": "Lineage expansion for CTR returned 5 related assets (seeds: ['dws.ad_ctr_m', 'dws.ad_ctr_d', 'app.ad_perf_board_d', 'dws.ad_ctr_h', 'dwd.ad_click_log'])",
+        "confidence": 0.5859,
+        "domains": [
+          "community"
+        ],
+        "channels": [
+          "knowledge:graph"
+        ],
+        "seq": 4,
+        "reuse_count": 0
+      },
+      {
+        "id": "card_46cff044",
+        "key": "caliber:DAU",
+        "kind": "caliber",
+        "subject": "DAU",
+        "author": "omni_discovery@DAU",
+        "asset_ids": [
+          "app.user_active_d",
+          "dws.user_active_d",
+          "dws.user_active_m"
+        ],
+        "evidence_ids": [
+          "ev_e496dc11",
+          "ev_2a166245",
+          "ev_7dba8692"
+        ],
+        "missing_inputs": {},
+        "entities": [
+          {
+            "kind": "metric",
+            "name": "DAU",
+            "asset_ids": [
+              "app.user_active_d",
+              "dws.user_active_d",
+              "dws.user_active_m"
+            ],
+            "source": "k_dau"
+          }
+        ],
+        "seeds": [],
+        "summary": "Definition lookup for DAU returned three pieces of evidence linked to three assets and one entity.",
+        "confidence": 1.0,
+        "domains": [
+          "community"
+        ],
+        "channels": [
+          "knowledge:vector"
+        ],
+        "seq": 5,
+        "reuse_count": 0
+      },
+      {
+        "id": "card_a375c38a",
+        "key": "caliber:CTR",
+        "kind": "caliber",
+        "subject": "CTR",
+        "author": "omni_discovery@CTR",
+        "asset_ids": [
+          "dws.ad_ctr_m"
+        ],
+        "evidence_ids": [
+          "ev_9d69d37e"
+        ],
+        "missing_inputs": {},
+        "entities": [
+          {
+            "kind": "metric",
+            "name": "CTR",
+            "asset_ids": [
+              "dws.ad_ctr_m"
+            ],
+            "source": "k_ctr"
+          }
+        ],
+        "seeds": [],
+        "summary": "Definition lookup for CTR returned one piece of evidence linked to one asset and one entity.",
+        "confidence": 1.0,
+        "domains": [
+          "community"
+        ],
+        "channels": [
+          "knowledge:vector"
+        ],
+        "seq": 6,
+        "reuse_count": 0
+      }
+    ],
+    "related_entities": [
+      {
+        "kind": "metric",
+        "name": "DAU",
+        "asset_ids": [
+          "app.user_active_d",
+          "dws.user_active_d",
+          "dws.user_active_m"
+        ],
+        "source": "k_dau"
+      },
+      {
+        "kind": "metric",
+        "name": "CTR",
+        "asset_ids": [
+          "dws.ad_ctr_m"
+        ],
+        "source": "k_ctr"
+      }
+    ],
+    "by_channel": {
+      "bi+knowledge:graph+knowledge:vector": 4,
+      "bi+knowledge:graph": 5,
+      "bi": 2
+    },
+    "collab": {
+      "reuse": [
+        {
+          "need_key": "assets:DAU",
+          "card_id": "card_3ade00eb",
+          "author": "omni_discovery@DAU",
+          "by": "omni_discovery@DAU",
+          "waited": false
+        },
+        {
+          "need_key": "assets:CTR",
+          "card_id": "card_73c6a89b",
+          "author": "omni_discovery@CTR",
+          "by": "omni_discovery@CTR",
+          "waited": false
+        }
+      ],
+      "asks": [],
+      "profile_updates": [],
+      "agents": [
+        {
+          "agent_id": "omni_discovery@DAU",
+          "role": "omni_discovery",
+          "replica": 1,
+          "replicas": 2,
+          "targets": [
+            "DAU"
+          ],
+          "status": "ok",
+          "produced": [
+            "assets:DAU",
+            "lineage:DAU",
+            "caliber:DAU"
+          ],
+          "reused": [
+            "assets:DAU"
+          ],
+          "asks_made": 0,
+          "asks_served": 0,
+          "declined": 0,
+          "handoffs": 0,
+          "checked": 5,
+          "issues": 0
+        },
+        {
+          "agent_id": "omni_discovery@CTR",
+          "role": "omni_discovery",
+          "replica": 2,
+          "replicas": 2,
+          "targets": [
+            "CTR"
+          ],
+          "status": "ok",
+          "produced": [
+            "assets:CTR",
+            "lineage:CTR",
+            "caliber:CTR"
+          ],
+          "reused": [
+            "assets:CTR"
+          ],
+          "asks_made": 0,
+          "asks_served": 0,
+          "declined": 0,
+          "handoffs": 0,
+          "checked": 6,
+          "issues": 0
+        }
+      ],
+      "events": [
+        {
+          "seq": 1,
+          "kind": "probe",
+          "a": "omni_discovery@DAU",
+          "b": null,
+          "need_key": "assets:DAU",
+          "goal": "DAU",
+          "gap": "",
+          "note": "probe assets:DAU",
+          "sub": "",
+          "via": "",
+          "hop": 0
+        },
+        {
+          "seq": 2,
+          "kind": "probe",
+          "a": "omni_discovery@CTR",
+          "b": null,
+          "need_key": "assets:CTR",
+          "goal": "CTR",
+          "gap": "",
+          "note": "probe assets:CTR",
+          "sub": "",
+          "via": "",
+          "hop": 0
+        },
+        {
+          "seq": 3,
+          "kind": "probe",
+          "a": "omni_discovery@DAU",
+          "b": null,
+          "need_key": "lineage:DAU",
+          "goal": "DAU",
+          "gap": "",
+          "note": "probe lineage:DAU",
+          "sub": "",
+          "via": "",
+          "hop": 0
+        },
+        {
+          "seq": 4,
+          "kind": "probe",
+          "a": "omni_discovery@CTR",
+          "b": null,
+          "need_key": "lineage:CTR",
+          "goal": "CTR",
+          "gap": "",
+          "note": "probe lineage:CTR",
+          "sub": "",
+          "via": "",
+          "hop": 0
+        },
+        {
+          "seq": 5,
+          "kind": "probe",
+          "a": "omni_discovery@DAU",
+          "b": null,
+          "need_key": "caliber:DAU",
+          "goal": "DAU",
+          "gap": "",
+          "note": "probe caliber:DAU",
+          "sub": "",
+          "via": "",
+          "hop": 0
+        },
+        {
+          "seq": 6,
+          "kind": "probe",
+          "a": "omni_discovery@CTR",
+          "b": null,
+          "need_key": "caliber:CTR",
+          "goal": "CTR",
+          "gap": "",
+          "note": "probe caliber:CTR",
+          "sub": "",
+          "via": "",
+          "hop": 0
+        },
+        {
+          "seq": 7,
+          "kind": "check",
+          "a": "omni_discovery@DAU",
+          "b": null,
+          "need_key": "",
+          "goal": "",
+          "gap": "",
+          "note": "checked 5 · partitions known · dimensions covered · consistent",
+          "sub": "",
+          "via": "",
+          "hop": 0
+        },
+        {
+          "seq": 8,
+          "kind": "check",
+          "a": "omni_discovery@CTR",
+          "b": null,
+          "need_key": "",
+          "goal": "",
+          "gap": "",
+          "note": "checked 6 · partitions known · dimensions covered · consistent",
+          "sub": "",
+          "via": "",
+          "hop": 0
+        }
+      ],
+      "retrievals": [
+        "assets:DAU",
+        "assets:CTR",
+        "lineage:DAU",
+        "lineage:CTR",
+        "caliber:DAU",
+        "caliber:CTR"
+      ],
+      "stats": {
+        "retrievals": 6,
+        "supplements": 0,
+        "reuse_hits": 2,
+        "reuse_waited": 0,
+        "asks": 0,
+        "directed": 0,
+        "broadcast": 0,
+        "downgraded": 0,
+        "declined": 0,
+        "volunteered": 0,
+        "handoffs": 0,
+        "adopted": 0,
+        "ignored": 0,
+        "unanswered": 0
+      },
+      "llm": {
+        "enabled": false,
+        "calls": 0,
+        "failures": 0,
+        "fallbacks": 0,
+        "max_calls": 40,
+        "budget_exhausted": false,
+        "by_purpose": {}
+      },
+      "supplements": []
+    }
+  },
+  "selection": {
+    "dataset_checks": {},
+    "primary": [
+      {
+        "asset_id": "app.user_active_d",
+        "role": "primary",
+        "reason": {
+          "conclusion": "Covers DAU (field coverage 1.00). Basis: application layer first",
+          "hits": [
+            {
+              "term": "DAU",
+              "type": "metric",
+              "matched": "dau",
+              "location": "fields[3]",
+              "how": "exact"
+            },
+            {
+              "term": "platform",
+              "type": "dimension",
+              "matched": "★platform",
+              "location": "fields[1]",
+              "how": "exact"
+            }
+          ],
+          "misses": [],
+          "rules": [
+            "application layer first"
+          ],
+          "downweights": [],
+          "blind_spots": [
+            "Low Chinese-alias coverage: 0/4"
+          ]
+        },
+        "covers": [
+          "DAU"
+        ],
+        "query_fields": [
+          {
+            "field_name": "dau",
+            "field_alias": "",
+            "role": "metric",
+            "dim_values": null,
+            "note": ""
+          },
+          {
+            "field_name": "platform",
+            "field_alias": "",
+            "role": "dimension",
+            "dim_values": null,
+            "note": ""
+          },
+          {
+            "field_name": "dt",
+            "field_alias": "",
+            "role": "dimension",
+            "dim_values": null,
+            "note": "Partition field; an explicit time range is required (last_7_days)"
+          }
+        ],
+        "score": {
+          "asset_id": "app.user_active_d",
+          "dims": {
+            "coverage": 1.0,
+            "type_rank": 0.5,
+            "layer_rank": 1.0,
+            "heat": 1.0,
+            "retrieval": 1.0
+          },
+          "weights": {
+            "coverage": 0.5,
+            "type_rank": 0.1,
+            "layer_rank": 0.1,
+            "heat": 0.2,
+            "retrieval": 0.1
+          },
+          "total": 0.95
+        },
+        "evidence_ids": [],
+        "needs_permission": false,
+        "rule_ids": []
+      },
+      {
+        "asset_id": "app.ad_perf_board_d",
+        "role": "primary",
+        "reason": {
+          "conclusion": "Covers CTR (field coverage 1.00). Basis: application layer first",
+          "hits": [
+            {
+              "term": "CTR",
+              "type": "metric",
+              "matched": "ctr",
+              "location": "fields[2]",
+              "how": "exact"
+            },
+            {
+              "term": "platform",
+              "type": "dimension",
+              "matched": "★platform",
+              "location": "fields[1]",
+              "how": "exact"
+            }
+          ],
+          "misses": [],
+          "rules": [
+            "application layer first"
+          ],
+          "downweights": [],
+          "blind_spots": [
+            "Low Chinese-alias coverage: 0/5"
+          ]
+        },
+        "covers": [
+          "CTR"
+        ],
+        "query_fields": [
+          {
+            "field_name": "ctr",
+            "field_alias": "",
+            "role": "metric",
+            "dim_values": null,
+            "note": ""
+          },
+          {
+            "field_name": "platform",
+            "field_alias": "",
+            "role": "dimension",
+            "dim_values": null,
+            "note": ""
+          },
+          {
+            "field_name": "dt",
+            "field_alias": "",
+            "role": "dimension",
+            "dim_values": null,
+            "note": "Partition field; an explicit time range is required (last_7_days)"
+          }
+        ],
+        "score": {
+          "asset_id": "app.ad_perf_board_d",
+          "dims": {
+            "coverage": 1.0,
+            "type_rank": 0.5,
+            "layer_rank": 1.0,
+            "heat": 1.0,
+            "retrieval": 0.7
+          },
+          "weights": {
+            "coverage": 0.5,
+            "type_rank": 0.1,
+            "layer_rank": 0.1,
+            "heat": 0.2,
+            "retrieval": 0.1
+          },
+          "total": 0.92
+        },
+        "evidence_ids": [],
+        "needs_permission": false,
+        "rule_ids": []
+      }
+    ],
+    "alternates": [
+      {
+        "asset_id": "dws.user_active_d",
+        "role": "alternate",
+        "reason": {
+          "conclusion": "Data layer: application layer ranks above detail layer",
+          "hits": [
+            {
+              "term": "DAU",
+              "type": "metric",
+              "matched": "dau",
+              "location": "fields[3]",
+              "how": "exact"
+            },
+            {
+              "term": "platform",
+              "type": "dimension",
+              "matched": "★platform",
+              "location": "fields[1]",
+              "how": "exact"
+            }
+          ],
+          "misses": [],
+          "rules": [],
+          "downweights": [],
+          "blind_spots": [
+            "Low Chinese-alias coverage: 0/4"
+          ]
+        },
+        "covers": [
+          "DAU"
+        ],
+        "query_fields": [],
+        "score": {
+          "asset_id": "dws.user_active_d",
+          "dims": {
+            "coverage": 1.0,
+            "type_rank": 0.5,
+            "layer_rank": 0.0,
+            "heat": 1.0,
+            "retrieval": 1.0
+          },
+          "weights": {
+            "coverage": 0.5,
+            "type_rank": 0.1,
+            "layer_rank": 0.1,
+            "heat": 0.2,
+            "retrieval": 0.1
+          },
+          "total": 0.85
+        },
+        "evidence_ids": [],
+        "needs_permission": false,
+        "rule_ids": []
+      },
+      {
+        "asset_id": "dws.user_active_valid_d",
+        "role": "alternate",
+        "reason": {
+          "conclusion": "Data layer: application layer ranks above detail layer",
+          "hits": [
+            {
+              "term": "DAU",
+              "type": "metric",
+              "matched": "edau",
+              "location": "fields[3]",
+              "how": "partial"
+            },
+            {
+              "term": "platform",
+              "type": "dimension",
+              "matched": "★platform",
+              "location": "fields[1]",
+              "how": "exact"
+            }
+          ],
+          "misses": [],
+          "rules": [],
+          "downweights": [],
+          "blind_spots": [
+            "Low Chinese-alias coverage: 0/4"
+          ]
+        },
+        "covers": [
+          "DAU"
+        ],
+        "query_fields": [],
+        "score": {
+          "asset_id": "dws.user_active_valid_d",
+          "dims": {
+            "coverage": 1.0,
+            "type_rank": 0.5,
+            "layer_rank": 0.0,
+            "heat": 1.0,
+            "retrieval": 0.7
+          },
+          "weights": {
+            "coverage": 0.5,
+            "type_rank": 0.1,
+            "layer_rank": 0.1,
+            "heat": 0.2,
+            "retrieval": 0.1
+          },
+          "total": 0.82
+        },
+        "evidence_ids": [],
+        "needs_permission": false,
+        "rule_ids": []
+      },
+      {
+        "asset_id": "dws.ad_ctr_d",
+        "role": "alternate",
+        "reason": {
+          "conclusion": "Data layer: application layer ranks above detail layer",
+          "hits": [
+            {
+              "term": "CTR",
+              "type": "metric",
+              "matched": "ctr",
+              "location": "fields[2]",
+              "how": "exact"
+            },
+            {
+              "term": "platform",
+              "type": "dimension",
+              "matched": "★platform",
+              "location": "fields[1]",
+              "how": "exact"
+            }
+          ],
+          "misses": [],
+          "rules": [],
+          "downweights": [],
+          "blind_spots": [
+            "Low Chinese-alias coverage: 0/4"
+          ]
+        },
+        "covers": [
+          "CTR"
+        ],
+        "query_fields": [],
+        "score": {
+          "asset_id": "dws.ad_ctr_d",
+          "dims": {
+            "coverage": 1.0,
+            "type_rank": 0.5,
+            "layer_rank": 0.0,
+            "heat": 1.0,
+            "retrieval": 0.7
+          },
+          "weights": {
+            "coverage": 0.5,
+            "type_rank": 0.1,
+            "layer_rank": 0.1,
+            "heat": 0.2,
+            "retrieval": 0.1
+          },
+          "total": 0.82
+        },
+        "evidence_ids": [],
+        "needs_permission": false,
+        "rule_ids": []
+      },
+      {
+        "asset_id": "dws.ad_ctr_h",
+        "role": "alternate",
+        "reason": {
+          "conclusion": "Data layer: application layer ranks above detail layer",
+          "hits": [
+            {
+              "term": "CTR",
+              "type": "metric",
+              "matched": "ctr",
+              "location": "fields[3]",
+              "how": "exact"
+            },
+            {
+              "term": "platform",
+              "type": "dimension",
+              "matched": "★platform",
+              "location": "fields[2]",
+              "how": "exact"
+            }
+          ],
+          "misses": [],
+          "rules": [],
+          "downweights": [],
+          "blind_spots": [
+            "Low Chinese-alias coverage: 0/4"
+          ]
+        },
+        "covers": [
+          "CTR"
+        ],
+        "query_fields": [],
+        "score": {
+          "asset_id": "dws.ad_ctr_h",
+          "dims": {
+            "coverage": 1.0,
+            "type_rank": 0.5,
+            "layer_rank": 0.0,
+            "heat": 1.0,
+            "retrieval": 0.7
+          },
+          "weights": {
+            "coverage": 0.5,
+            "type_rank": 0.1,
+            "layer_rank": 0.1,
+            "heat": 0.2,
+            "retrieval": 0.1
+          },
+          "total": 0.82
+        },
+        "evidence_ids": [],
+        "needs_permission": false,
+        "rule_ids": []
+      },
+      {
+        "asset_id": "chart.growth_core_dau",
+        "role": "alternate",
+        "reason": {
+          "conclusion": "Chart conditions not met: is_strict is not true",
+          "hits": [
+            {
+              "term": "DAU",
+              "type": "metric",
+              "matched": "DAU",
+              "location": "metric_ids[0]",
+              "how": "exact"
+            },
+            {
+              "term": "platform",
+              "type": "dimension",
+              "matched": "platform",
+              "location": "supported_dims[0]",
+              "how": "exact"
+            }
+          ],
+          "misses": [],
+          "rules": [],
+          "downweights": [
+            "chart strict conditions: is_strict is not true"
+          ],
+          "blind_spots": []
+        },
+        "covers": [
+          "DAU",
+          "CTR"
+        ],
+        "query_fields": [],
+        "score": {
+          "asset_id": "chart.growth_core_dau",
+          "dims": {
+            "coverage": 1.0,
+            "type_rank": 1.0,
+            "layer_rank": 0.5,
+            "heat": 1.0,
+            "retrieval": 0.6
+          },
+          "weights": {
+            "coverage": 0.5,
+            "type_rank": 0.1,
+            "layer_rank": 0.1,
+            "heat": 0.2,
+            "retrieval": 0.1
+          },
+          "total": 0.91
+        },
+        "evidence_ids": [],
+        "needs_permission": false,
+        "rule_ids": [
+          "chart_conditions"
+        ]
+      },
+      {
+        "asset_id": "chart.ad_dashboard_ctr",
+        "role": "alternate",
+        "reason": {
+          "conclusion": "Chart conditions not met: is_strict is not true; metric_ids do not cover the requested metric",
+          "hits": [
+            {
+              "term": "platform",
+              "type": "dimension",
+              "matched": "platform",
+              "location": "supported_dims[0]",
+              "how": "exact"
+            }
+          ],
+          "misses": [
+            {
+              "term": "DAU",
+              "type": "metric",
+              "note": "not found in metric_ids"
+            }
+          ],
+          "rules": [],
+          "downweights": [
+            "chart strict conditions: is_strict is not true; metric_ids do not cover the requested metric"
+          ],
+          "blind_spots": []
+        },
+        "covers": [
+          "DAU",
+          "CTR"
+        ],
+        "query_fields": [],
+        "score": {
+          "asset_id": "chart.ad_dashboard_ctr",
+          "dims": {
+            "coverage": 1.0,
+            "type_rank": 1.0,
+            "layer_rank": 0.5,
+            "heat": 1.0,
+            "retrieval": 0.6
+          },
+          "weights": {
+            "coverage": 0.5,
+            "type_rank": 0.1,
+            "layer_rank": 0.1,
+            "heat": 0.2,
+            "retrieval": 0.1
+          },
+          "total": 0.91
+        },
+        "evidence_ids": [],
+        "needs_permission": false,
+        "rule_ids": [
+          "chart_conditions"
+        ]
+      }
+    ],
+    "discarded": [
+      {
+        "asset_id": "dws.user_active_m",
+        "role": "discarded",
+        "reason": {
+          "conclusion": "Asset grain month is coarser than the requested grain day; cannot drill down",
+          "hits": [
+            {
+              "term": "DAU",
+              "type": "metric",
+              "matched": "dau",
+              "location": "fields[3]",
+              "how": "exact"
+            },
+            {
+              "term": "platform",
+              "type": "dimension",
+              "matched": "★platform",
+              "location": "fields[1]",
+              "how": "exact"
+            }
+          ],
+          "misses": [],
+          "rules": [],
+          "downweights": [],
+          "blind_spots": [
+            "Low Chinese-alias coverage: 0/4"
+          ]
+        },
+        "covers": [],
+        "query_fields": [],
+        "score": {
+          "asset_id": "dws.user_active_m",
+          "dims": {
+            "coverage": 1.0,
+            "type_rank": 0.5,
+            "layer_rank": 0.0,
+            "heat": 1.0,
+            "retrieval": 1.0
+          },
+          "weights": {
+            "coverage": 0.5,
+            "type_rank": 0.1,
+            "layer_rank": 0.1,
+            "heat": 0.2,
+            "retrieval": 0.1
+          },
+          "total": 0.85
+        },
+        "evidence_ids": [],
+        "needs_permission": false,
+        "rule_ids": [
+          "grain_hard"
+        ]
+      },
+      {
+        "asset_id": "dws.ad_ctr_m",
+        "role": "discarded",
+        "reason": {
+          "conclusion": "Asset grain month is coarser than the requested grain day; cannot drill down",
+          "hits": [
+            {
+              "term": "platform",
+              "type": "dimension",
+              "matched": "★platform",
+              "location": "fields[1]",
+              "how": "exact"
+            }
+          ],
+          "misses": [
+            {
+              "term": "DAU",
+              "type": "metric",
+              "note": "not found in fields"
+            }
+          ],
+          "rules": [],
+          "downweights": [],
+          "blind_spots": [
+            "Low Chinese-alias coverage: 0/3"
+          ]
+        },
+        "covers": [],
+        "query_fields": [],
+        "score": {
+          "asset_id": "dws.ad_ctr_m",
+          "dims": {
+            "coverage": 1.0,
+            "type_rank": 0.5,
+            "layer_rank": 0.0,
+            "heat": 1.0,
+            "retrieval": 1.0
+          },
+          "weights": {
+            "coverage": 0.5,
+            "type_rank": 0.1,
+            "layer_rank": 0.1,
+            "heat": 0.2,
+            "retrieval": 0.1
+          },
+          "total": 0.85
+        },
+        "evidence_ids": [],
+        "needs_permission": false,
+        "rule_ids": [
+          "grain_hard"
+        ]
+      },
+      {
+        "asset_id": "dwd.ad_click_log",
+        "role": "discarded",
+        "reason": {
+          "conclusion": "No target metric field (DAU)",
+          "hits": [
+            {
+              "term": "platform",
+              "type": "dimension",
+              "matched": "platform",
+              "location": "fields[2]",
+              "how": "exact"
+            }
+          ],
+          "misses": [
+            {
+              "term": "DAU",
+              "type": "metric",
+              "note": "not found in fields"
+            }
+          ],
+          "rules": [],
+          "downweights": [],
+          "blind_spots": [
+            "Low Chinese-alias coverage: 0/4",
+            "Primary-key info missing (grain cannot be judged)"
+          ]
+        },
+        "covers": [],
+        "query_fields": [],
+        "score": {
+          "asset_id": "dwd.ad_click_log",
+          "dims": {
+            "coverage": 0.5,
+            "type_rank": 0.5,
+            "layer_rank": 0.0,
+            "heat": 1.0,
+            "retrieval": 0.7
+          },
+          "weights": {
+            "coverage": 0.5,
+            "type_rank": 0.1,
+            "layer_rank": 0.1,
+            "heat": 0.2,
+            "retrieval": 0.1
+          },
+          "total": 0.57
+        },
+        "evidence_ids": [],
+        "needs_permission": false,
+        "rule_ids": [
+          "no_metric_field"
+        ]
+      }
+    ],
+    "knowledge_refs": [],
+    "ranking": [
+      {
+        "asset_id": "app.user_active_d",
+        "dims": {
+          "coverage": 1.0,
+          "type_rank": 0.5,
+          "layer_rank": 1.0,
+          "heat": 1.0,
+          "retrieval": 1.0
+        },
+        "weights": {
+          "coverage": 0.5,
+          "type_rank": 0.1,
+          "layer_rank": 0.1,
+          "heat": 0.2,
+          "retrieval": 0.1
+        },
+        "total": 0.95
+      },
+      {
+        "asset_id": "app.ad_perf_board_d",
+        "dims": {
+          "coverage": 1.0,
+          "type_rank": 0.5,
+          "layer_rank": 1.0,
+          "heat": 1.0,
+          "retrieval": 0.7
+        },
+        "weights": {
+          "coverage": 0.5,
+          "type_rank": 0.1,
+          "layer_rank": 0.1,
+          "heat": 0.2,
+          "retrieval": 0.1
+        },
+        "total": 0.92
+      },
+      {
+        "asset_id": "chart.ad_dashboard_ctr",
+        "dims": {
+          "coverage": 1.0,
+          "type_rank": 1.0,
+          "layer_rank": 0.5,
+          "heat": 1.0,
+          "retrieval": 0.6
+        },
+        "weights": {
+          "coverage": 0.5,
+          "type_rank": 0.1,
+          "layer_rank": 0.1,
+          "heat": 0.2,
+          "retrieval": 0.1
+        },
+        "total": 0.91
+      },
+      {
+        "asset_id": "chart.growth_core_dau",
+        "dims": {
+          "coverage": 1.0,
+          "type_rank": 1.0,
+          "layer_rank": 0.5,
+          "heat": 1.0,
+          "retrieval": 0.6
+        },
+        "weights": {
+          "coverage": 0.5,
+          "type_rank": 0.1,
+          "layer_rank": 0.1,
+          "heat": 0.2,
+          "retrieval": 0.1
+        },
+        "total": 0.91
+      },
+      {
+        "asset_id": "dws.user_active_d",
+        "dims": {
+          "coverage": 1.0,
+          "type_rank": 0.5,
+          "layer_rank": 0.0,
+          "heat": 1.0,
+          "retrieval": 1.0
+        },
+        "weights": {
+          "coverage": 0.5,
+          "type_rank": 0.1,
+          "layer_rank": 0.1,
+          "heat": 0.2,
+          "retrieval": 0.1
+        },
+        "total": 0.85
+      },
+      {
+        "asset_id": "dws.ad_ctr_d",
+        "dims": {
+          "coverage": 1.0,
+          "type_rank": 0.5,
+          "layer_rank": 0.0,
+          "heat": 1.0,
+          "retrieval": 0.7
+        },
+        "weights": {
+          "coverage": 0.5,
+          "type_rank": 0.1,
+          "layer_rank": 0.1,
+          "heat": 0.2,
+          "retrieval": 0.1
+        },
+        "total": 0.82
+      },
+      {
+        "asset_id": "dws.ad_ctr_h",
+        "dims": {
+          "coverage": 1.0,
+          "type_rank": 0.5,
+          "layer_rank": 0.0,
+          "heat": 1.0,
+          "retrieval": 0.7
+        },
+        "weights": {
+          "coverage": 0.5,
+          "type_rank": 0.1,
+          "layer_rank": 0.1,
+          "heat": 0.2,
+          "retrieval": 0.1
+        },
+        "total": 0.82
+      },
+      {
+        "asset_id": "dws.user_active_valid_d",
+        "dims": {
+          "coverage": 1.0,
+          "type_rank": 0.5,
+          "layer_rank": 0.0,
+          "heat": 1.0,
+          "retrieval": 0.7
+        },
+        "weights": {
+          "coverage": 0.5,
+          "type_rank": 0.1,
+          "layer_rank": 0.1,
+          "heat": 0.2,
+          "retrieval": 0.1
+        },
+        "total": 0.82
+      },
+      {
+        "asset_id": "dws.ad_ctr_m",
+        "dims": {
+          "coverage": 1.0,
+          "type_rank": 0.5,
+          "layer_rank": 0.0,
+          "heat": 1.0,
+          "retrieval": 1.0
+        },
+        "weights": {
+          "coverage": 0.5,
+          "type_rank": 0.1,
+          "layer_rank": 0.1,
+          "heat": 0.2,
+          "retrieval": 0.1
+        },
+        "total": 0.85
+      },
+      {
+        "asset_id": "dws.user_active_m",
+        "dims": {
+          "coverage": 1.0,
+          "type_rank": 0.5,
+          "layer_rank": 0.0,
+          "heat": 1.0,
+          "retrieval": 1.0
+        },
+        "weights": {
+          "coverage": 0.5,
+          "type_rank": 0.1,
+          "layer_rank": 0.1,
+          "heat": 0.2,
+          "retrieval": 0.1
+        },
+        "total": 0.85
+      },
+      {
+        "asset_id": "dwd.ad_click_log",
+        "dims": {
+          "coverage": 0.5,
+          "type_rank": 0.5,
+          "layer_rank": 0.0,
+          "heat": 1.0,
+          "retrieval": 0.7
+        },
+        "weights": {
+          "coverage": 0.5,
+          "type_rank": 0.1,
+          "layer_rank": 0.1,
+          "heat": 0.2,
+          "retrieval": 0.1
+        },
+        "total": 0.57
+      }
+    ],
+    "risk_flags": [
+      "no_caliber_evidence:app.ad_perf_board_d"
+    ],
+    "warnings": [
+      "[DAU] LLM fell back to rules: [llm] LLM not configured",
+      "[CTR] LLM fell back to rules: [llm] LLM not configured"
+    ],
+    "groups": [
+      {
+        "caliber": "DAU",
+        "primary": "app.user_active_d",
+        "mode": "rule",
+        "fallback_reason": "[llm] LLM not configured",
+        "keywords": [
+          "DAU",
+          "platform"
+        ],
+        "warnings": []
+      },
+      {
+        "caliber": "CTR",
+        "primary": "app.ad_perf_board_d",
+        "mode": "rule",
+        "fallback_reason": "[llm] LLM not configured",
+        "keywords": [
+          "CTR",
+          "platform"
+        ],
+        "warnings": []
+      }
+    ],
+    "mode": "rule"
+  },
+  "optimized_review": {
+    "primary": [
+      "app.user_active_d",
+      "app.ad_perf_board_d"
+    ],
+    "triggers": [
+      "multiple_sources"
+    ],
+    "changed": false,
+    "review": {
+      "action": "keep",
+      "evidence": {},
+      "explanation": "The selection links DAU to app.user_active_d and CTR to app.ad_perf_board_d, giving precedence to application-layer assets. The catalog does not establish daily coverage by platform for both assets. The date field, time zone, inclusion of the current day, platform mapping and population scope also need verification. Both candidate charts list the requested metric and platform, but lack a dataset_id and fail the strict chart checks. Compute DAU as distinct active users per day and platform, or use a DAU field with the same definition and grain. Compute CTR as total clicks divided by total impressions for each group, or use an equivalent CTR field. Verify the activity criterion, deduplication key, click and impression fields and definitions, zero-impression handling and access permissions. The available evidence supports retaining the original selection."
+    },
+    "replacement_accepted": false,
+    "schema_review_status": "no_new_fields"
+  }
+}

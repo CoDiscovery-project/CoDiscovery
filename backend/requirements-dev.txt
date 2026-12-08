@@ -1,0 +1,4 @@
+-r ../deploy/requirements.lock
+httpx>=0.27
+pytest>=8
+pytest-asyncio>=0.24

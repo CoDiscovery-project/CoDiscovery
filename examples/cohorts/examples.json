@@ -1,0 +1,509 @@
+[
+  {
+    "id": "spring_campaign_d7",
+    "label": "Spring Festival retention",
+    "query": "What is the day-7 retention rate for new users acquired by the Spring Festival promotion?",
+    "metric": "Day-7 retention",
+    "unit": "users",
+    "matched_label": "Active on day 7",
+    "cohort_label": "Attributed new users",
+    "entity": "CNY26",
+    "start": "2026-02-16",
+    "end": "2026-02-17",
+    "through": "2026-02-24",
+    "history": [
+      [
+        "How many new users did the Spring Festival promotion acquire?",
+        "marketing.campaign_acquisition_board",
+        "5 new users"
+      ],
+      [
+        "How many February 16–17 signups were active on day 7 across all sources?",
+        "analytics.new_user_d7",
+        "5 of 8 new users (62.5%)"
+      ]
+    ],
+    "terms": [
+      [
+        "Spring Festival promotion",
+        "Campaign CNY26 ran on February 16–17, 2026. Each new user has one acquisition source at first signup. Organic signups have no campaign ID."
+      ],
+      [
+        "Day-7 retention",
+        "Signup is day zero. A user counts as retained if they were active on the seventh calendar day after their own signup. All dates use Shanghai time."
+      ]
+    ],
+    "denominator": "Distinct new users first registered during the promotion, attributed to CNY26, with a complete day-7 observation.",
+    "numerator": "Members of that cohort who were active on their seventh day after signup.",
+    "leaves": [
+      [
+        "Campaign acquisition",
+        "The marketing dashboard counts new users by campaign."
+      ],
+      [
+        "New-user retention",
+        "The retention table records each new user’s signup date and day-7 activity."
+      ]
+    ],
+    "gap_title": "Which five users came from the promotion?",
+    "gap": "The dashboard has a count but no user_id. The retention table has user_id but no campaign_id. The 62.5% retention figure covers all eight signups.",
+    "action": "Trace the acquisition metric",
+    "plan": "Follow the dashboard’s lineage to the records before aggregation. Check whether their user IDs match the retention table.",
+    "rounds": [
+      {
+        "title": "Inspect the two known assets",
+        "assets": [
+          "marketing.campaign_acquisition_board",
+          "analytics.new_user_d7"
+        ],
+        "events": [
+          [
+            "BI asset discovery",
+            "CNY26 has 5 acquisitions. The dashboard exposes no member list."
+          ],
+          [
+            "Metric verification",
+            "The daily partitions contain 8 distinct users. Five were active on day 7, but their acquisition sources are absent."
+          ]
+        ]
+      },
+      {
+        "title": "Recover the campaign membership",
+        "assets": [
+          "growth.new_user_acquisition"
+        ],
+        "events": [
+          [
+            "Lineage discovery",
+            "The dashboard aggregates first-signup attribution records. Each record preserves campaign_id, signup_date and a unique user_id."
+          ],
+          [
+            "Join verification",
+            "All five campaign users match exactly one retention record by user_id, with the same signup date. The final day-7 window closed on February 24."
+          ]
+        ]
+      }
+    ],
+    "method": "Filter first-signup attribution to CNY26, then join to day-7 activity on user_id and confirm the signup dates agree.",
+    "baseline_issue": "The two highest-ranked assets have no shared user-level attribution key.",
+    "assets": [
+      {
+        "id": "marketing.campaign_acquisition_board",
+        "name": "Campaign acquisition dashboard",
+        "grain": "One row per campaign",
+        "reason": "Reconciles the five acquisitions. The dashboard cannot identify the users.",
+        "fields": [
+          "campaign_id",
+          "new_user_count"
+        ],
+        "rows": [
+          [
+            "CNY26",
+            5
+          ],
+          [
+            "REF26",
+            1
+          ]
+        ],
+        "score": 0.97
+      },
+      {
+        "id": "analytics.new_user_d7",
+        "name": "Daily new-user retention",
+        "grain": "One row per new user, partitioned by signup date",
+        "reason": "Supplies day-7 activity for each matched user.",
+        "fields": [
+          "user_id",
+          "signup_date",
+          "active_d7"
+        ],
+        "rows": [
+          [
+            "U01",
+            "2026-02-16",
+            1
+          ],
+          [
+            "U02",
+            "2026-02-16",
+            0
+          ],
+          [
+            "U03",
+            "2026-02-16",
+            1
+          ],
+          [
+            "U04",
+            "2026-02-16",
+            1
+          ],
+          [
+            "U05",
+            "2026-02-17",
+            1
+          ],
+          [
+            "U06",
+            "2026-02-17",
+            0
+          ],
+          [
+            "U07",
+            "2026-02-17",
+            0
+          ],
+          [
+            "U08",
+            "2026-02-17",
+            1
+          ]
+        ],
+        "score": 0.95
+      },
+      {
+        "id": "growth.new_user_acquisition",
+        "name": "First-signup attribution",
+        "grain": "One row per new user",
+        "reason": "Identifies the users acquired by CNY26 before the dashboard aggregates them.",
+        "fields": [
+          "user_id",
+          "signup_date",
+          "campaign_id"
+        ],
+        "rows": [
+          [
+            "U01",
+            "2026-02-16",
+            "CNY26"
+          ],
+          [
+            "U02",
+            "2026-02-16",
+            "CNY26"
+          ],
+          [
+            "U03",
+            "2026-02-16",
+            null
+          ],
+          [
+            "U04",
+            "2026-02-16",
+            "REF26"
+          ],
+          [
+            "U05",
+            "2026-02-17",
+            "CNY26"
+          ],
+          [
+            "U06",
+            "2026-02-17",
+            "CNY26"
+          ],
+          [
+            "U07",
+            "2026-02-17",
+            "CNY26"
+          ],
+          [
+            "U08",
+            "2026-02-17",
+            null
+          ]
+        ],
+        "score": 0.82
+      }
+    ],
+    "reference_assets": {
+      "CAMPAIGN MEMBERSHIP": "growth.new_user_acquisition",
+      "DAY-7 ACTIVITY": "analytics.new_user_d7"
+    },
+    "reference": {
+      "cohort_user_ids": [
+        "U01",
+        "U02",
+        "U05",
+        "U06",
+        "U07"
+      ],
+      "retained_user_ids": [
+        "U01",
+        "U05"
+      ],
+      "numerator": 2,
+      "denominator": 5,
+      "display": "40.0%"
+    }
+  },
+  {
+    "id": "spring_coupon_refund_7d",
+    "label": "Spring coupon refunds",
+    "query": "What share of orders paid with the Spring Savings coupon on March 1–7 had a successful refund within seven days of payment?",
+    "metric": "Seven-day refund rate",
+    "unit": "orders",
+    "matched_label": "Refunded within 168 hours",
+    "cohort_label": "Coupon-paid orders",
+    "entity": "SPRING30",
+    "start": "2026-03-01",
+    "end": "2026-03-07",
+    "through": "2026-03-14",
+    "history": [
+      [
+        "How many paid orders used the Spring Savings coupon on March 1–7?",
+        "marketing.coupon_payment_board",
+        "6 paid orders"
+      ],
+      [
+        "Where can I check the status and time of each refund on an order?",
+        "service.refund_events",
+        "Look up refund events by order_id."
+      ]
+    ],
+    "terms": [
+      [
+        "Spring Savings coupon",
+        "SPRING30 identifies the coupon. Orders enter the cohort by their payment date in Shanghai time. Each sample order uses at most one coupon."
+      ],
+      [
+        "Seven-day refund window",
+        "A successful full or partial refund counts once per order. The window starts immediately after payment and includes exactly 168 hours."
+      ]
+    ],
+    "denominator": "Distinct orders paid with SPRING30 on March 1–7, 2026, with 168 hours of follow-up.",
+    "numerator": "Orders in that cohort with at least one successful refund within their individual 168-hour windows.",
+    "leaves": [
+      [
+        "Coupon-paid orders",
+        "The coupon dashboard reports paid order counts by coupon and payment date."
+      ],
+      [
+        "Refund outcomes",
+        "The service log identifies each refund, its order, its status and its processing time."
+      ]
+    ],
+    "gap_title": "Which refunds belong to the six coupon orders?",
+    "gap": "The coupon dashboard has no order_id or individual payment timestamp. The refund log has no coupon_id. Joining by date cannot establish coupon membership or start the seven-day clock.",
+    "action": "Find order-level coverage",
+    "plan": "Search the trade catalog for one record per paid order with the applied coupon, payment time and first successful refund time.",
+    "rounds": [
+      {
+        "title": "Inspect the two known assets",
+        "assets": [
+          "marketing.coupon_payment_board",
+          "service.refund_events"
+        ],
+        "events": [
+          [
+            "BI asset discovery",
+            "The dashboard has daily totals for SPRING30. It cannot expand the six orders."
+          ],
+          [
+            "Metric verification",
+            "O101 has two successful partial refunds. Counting refund events would count one order twice."
+          ]
+        ]
+      },
+      {
+        "title": "Verify the order lifecycle table",
+        "assets": [
+          "trade.order_lifecycle"
+        ],
+        "events": [
+          [
+            "Cross-domain discovery",
+            "The trade dataset preserves order_id, applied coupon, paid_at and first_successful_refund_at on one row per paid order."
+          ],
+          [
+            "Window verification",
+            "O101 counts once. O103 was refunded at exactly 168 hours and counts. O104 missed the window by one second."
+          ]
+        ]
+      }
+    ],
+    "method": "Filter the order lifecycle table by coupon and payment date. Count each paid order once when its first successful refund falls within 168 hours.",
+    "baseline_issue": "The top-ranked coupon dashboard supplies only the denominator. Adding the refund log still leaves individual payments unidentified.",
+    "assets": [
+      {
+        "id": "marketing.coupon_payment_board",
+        "name": "Coupon payment dashboard",
+        "grain": "One row per coupon and payment date",
+        "reason": "Reconciles the six paid orders; supplies no order IDs or individual payment times.",
+        "fields": [
+          "coupon_id",
+          "paid_date",
+          "paid_order_count"
+        ],
+        "rows": [
+          [
+            "SPRING30",
+            "2026-03-01",
+            2
+          ],
+          [
+            "SPRING30",
+            "2026-03-03",
+            1
+          ],
+          [
+            "SPRING30",
+            "2026-03-05",
+            1
+          ],
+          [
+            "SPRING30",
+            "2026-03-07",
+            2
+          ],
+          [
+            "OTHER10",
+            "2026-03-01",
+            1
+          ],
+          [
+            "SPRING30",
+            "2026-03-08",
+            1
+          ]
+        ],
+        "score": 0.98
+      },
+      {
+        "id": "service.refund_events",
+        "name": "Refund event log",
+        "grain": "One row per refund attempt",
+        "reason": "Verifies statuses and refund times. Multiple rows can belong to one order.",
+        "fields": [
+          "refund_id",
+          "order_id",
+          "status",
+          "processed_at"
+        ],
+        "rows": [
+          [
+            "R01",
+            "O101",
+            "success",
+            "2026-03-02 09:00:00"
+          ],
+          [
+            "R02",
+            "O101",
+            "success",
+            "2026-03-03 11:00:00"
+          ],
+          [
+            "R03",
+            "O102",
+            "failed",
+            "2026-03-02 12:00:00"
+          ],
+          [
+            "R04",
+            "O103",
+            "success",
+            "2026-03-10 10:30:00"
+          ],
+          [
+            "R05",
+            "O104",
+            "success",
+            "2026-03-12 09:00:01"
+          ],
+          [
+            "R06",
+            "O107",
+            "success",
+            "2026-03-02 10:00:00"
+          ]
+        ],
+        "score": 0.94
+      },
+      {
+        "id": "trade.order_lifecycle",
+        "name": "Order lifecycle detail",
+        "grain": "One row per paid order",
+        "reason": "Contains all four fields needed to identify the cohort and test each order’s refund window.",
+        "fields": [
+          "order_id",
+          "coupon_id",
+          "paid_at",
+          "first_successful_refund_at"
+        ],
+        "rows": [
+          [
+            "O101",
+            "SPRING30",
+            "2026-03-01 08:00:00",
+            "2026-03-02 09:00:00"
+          ],
+          [
+            "O102",
+            "SPRING30",
+            "2026-03-01 11:00:00",
+            null
+          ],
+          [
+            "O103",
+            "SPRING30",
+            "2026-03-03 10:30:00",
+            "2026-03-10 10:30:00"
+          ],
+          [
+            "O104",
+            "SPRING30",
+            "2026-03-05 09:00:00",
+            "2026-03-12 09:00:01"
+          ],
+          [
+            "O105",
+            "SPRING30",
+            "2026-03-07 10:00:00",
+            null
+          ],
+          [
+            "O106",
+            "SPRING30",
+            "2026-03-07 16:00:00",
+            null
+          ],
+          [
+            "O107",
+            "OTHER10",
+            "2026-03-01 09:00:00",
+            "2026-03-02 10:00:00"
+          ],
+          [
+            "O108",
+            "SPRING30",
+            "2026-03-08 08:00:00",
+            null
+          ]
+        ],
+        "score": 0.83
+      }
+    ],
+    "reference_assets": {
+      "SEVEN-DAY REFUND RATE": "trade.order_lifecycle"
+    },
+    "reference": {
+      "cohort_order_ids": [
+        "O101",
+        "O102",
+        "O103",
+        "O104",
+        "O105",
+        "O106"
+      ],
+      "refunded_in_window_ids": [
+        "O101",
+        "O103"
+      ],
+      "numerator": 2,
+      "denominator": 6,
+      "display": "33.3%"
+    }
+  }
+]

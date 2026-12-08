@@ -1,0 +1,13 @@
+**
+!deploy/
+!deploy/requirements.lock
+!backend/
+!backend/app/
+!backend/app/**
+!backend/prompts/
+!backend/prompts/**
+!backend/data/
+!backend/data/demo_history.jsonl
+!index.html
+**/__pycache__/
+**/*.pyc
