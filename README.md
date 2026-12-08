@@ -1,6 +1,8 @@
 # CoDiscovery
 
-CoDiscovery helps an analyst identify which data assets can answer a question. It retrieves metric definitions and prior decisions, plans searches across BI, lineage and knowledge sources, and selects assets using field coverage, time grain and access permissions. The browser shows the evidence behind each selection alongside a retrieval-score baseline drawn from the same candidate pool.
+**CoDiscovery**, a system that orchestrates LLM-based agent teams for collaborative data asset discovery.
+
+It retrieves metric definitions and prior decisions, plans searches across BI, lineage and knowledge sources, and selects assets using field coverage, time grain and access permissions. The browser shows the evidence behind each selection alongside a retrieval-score baseline drawn from the same candidate pool.
 
 ## Run locally
 
@@ -30,7 +32,7 @@ docker run --rm -p 127.0.0.1:8080:8080 codiscovery
 | Last 30 days CTR by platform | `app.ad_perf_board_d` | A rolling 30-day window requires finer time resolution than the top-ranked monthly table provides. |
 | Last 7 days DAU and GMV by channel | `app.user_active_d` for DAU and `app.trade_overview_d` for GMV | The finance audit asset ranks highly for GMV. Its access requirement places it among the alternatives. |
 
-The first question replays a saved five-stage trace when its inputs and workflow match the recording. Changing the token budget, concurrency limit or workflow can trigger recomputation. The other two questions run the local pipeline. The reference selections describe these constructed cases. The catalog, history and example rows contain synthetic records.
+The first question replays a saved five-stage trace when its inputs and workflow match the recording. Changing the token budget, concurrency limit or workflow can trigger recomputation. The other two questions run the local pipeline. The catalog, query history and example rows were created for the walkthroughs.
 
 ## Reproduce a cohort calculation
 
@@ -50,8 +52,8 @@ The [cohort records](examples/cohorts/examples.json) list the fields, observatio
 | [index.html](index.html) | Browser interface served by FastAPI |
 | [backend/app/stages](backend/app/stages) | Knowledge retrieval, task interpretation, planning, candidate retrieval, selection and feedback |
 | [backend/prompts](backend/prompts) | Role instructions and structured response contracts |
-| [backend/app/services/demo_data.py](backend/app/services/demo_data.py) | Asset catalog and metric definitions |
-| [backend/data/demo_history.jsonl](backend/data/demo_history.jsonl) | Six example entries used to initialize retrieval history |
+| [backend/app/services](backend/app/services) | Asset catalog and metric definitions |
+| [backend/data](backend/data) | Six example entries used to initialize retrieval history |
 | [backend/app/fixtures](backend/app/fixtures) | Saved DAU/CTR trace and daily platform counts |
 | [backend/tests](backend/tests) | Checks for stage behavior, replay conditions, selection evidence and local execution |
 
