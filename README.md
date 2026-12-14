@@ -4,6 +4,10 @@
 
 It retrieves metric definitions and prior decisions, plans searches across BI, lineage and knowledge sources, and selects assets using field coverage, time grain and access permissions. The browser shows the evidence behind each selection alongside a retrieval-score baseline drawn from the same candidate pool.
 
+## Demo video
+
+[Download the CoDiscovery walkthrough (MP4, 4:50, 68 MiB)](https://github.com/CoDiscovery-project/CoDiscovery/releases/download/demo-video/CoDiscovery.mp4). The video follows a question about spring sale retention through planning, retrieval, and asset selection.
+
 ## Run locally
 
 Use Python 3.11. From the repository root, install the pinned runtime dependencies and start the application.
