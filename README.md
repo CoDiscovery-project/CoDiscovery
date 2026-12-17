@@ -4,6 +4,13 @@
 
 It retrieves metric definitions and prior decisions, plans searches across BI, lineage and knowledge sources, and selects assets using field coverage, time grain and access permissions. The browser shows the evidence behind each selection alongside a retrieval-score baseline drawn from the same candidate pool.
 
+## Interactive demo
+
+Both walkthroughs run in your browser using the same synthetic Spring Sale data.
+
+- [Spring Sale acquisition and retention](https://codiscovery-project.github.io/CoDiscovery/?view=classic&example=spring_sale_performance) — select **Run**, then **Submit workflow**. Follow the team as it traces campaign signups to user activity in the week after the sale.
+- [Spring Sale acquisition lookup](https://codiscovery-project.github.io/CoDiscovery/?view=classic&example=spring_sale_acquisition_lookup) — select **Run** to see how a verified dashboard answers the acquisition question directly.
+
 ## Demo video
 
 [Download the CoDiscovery walkthrough (MP4, 4:50, 68 MiB)](https://github.com/CoDiscovery-project/CoDiscovery/releases/download/demo-video/CoDiscovery.mp4). The video follows a question about spring sale retention through planning, retrieval, and asset selection.
