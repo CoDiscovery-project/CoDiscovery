@@ -1861,6 +1861,14 @@ body.classic #d-sel .pickGain{justify-self:end;align-self:center;flex-wrap:nowra
 .classic #ph4[data-skipped] .wfscroll:has(.csvg:empty)::after{content:"No communication recorded for this route."}
 
 .field:has(.queryChoices){position:relative}
+.workspace #chooseQuestion{display:none}
+.classic #chooseQuestion{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;margin-left:6px}
+#chooseQuestion::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+#chooseQuestion[aria-expanded="true"]::after{transform:translateY(2px) rotate(225deg)}
+@media(max-width:640px){
+  .classic .ctl .field{grid-column:1/-1}
+  .classic #chooseQuestion{font-size:.85rem;padding:0 8px}
+}
 .queryChoices{position:absolute;z-index:30;top:100%;left:0;right:0;margin:3px 0 0;padding:4px;list-style:none;
   background:white;color:#193851;border:1px solid #aebfc8;border-radius:6px;box-shadow:0 4px 14px #19385124}
 .queryChoices li{cursor:pointer;padding:7px 10px;line-height:1.3}
@@ -1878,6 +1886,7 @@ body.classic #d-sel .pickGain{justify-self:end;align-self:center;flex-wrap:nowra
     <form autocomplete="off" class="ctl" id="ctl">
      <div class="field">
       <input aria-describedby="qhint" class="in" id="q" type="text" value="Last 7 days DAU and CTR by platform">
+      <button type="button" class="btn sec" id="chooseQuestion" aria-haspopup="listbox" aria-controls="queryChoices" aria-expanded="false">Choose question</button>
       <div class="chips" id="chips">
        <button class="chip" data-q="Last 7 days DAU and CTR by platform" type="button">
         Last 7 days DAU and CTR by platform
@@ -2380,6 +2389,13 @@ function installQueryChoices(input, cases) {
   input.setAttribute('aria-expanded', 'false');
   input.setAttribute('aria-controls', list.id);
   input.after(list);
+  const toggle = document.getElementById('chooseQuestion');
+  toggle.addEventListener('mousedown', event => event.preventDefault());
+  toggle.addEventListener('click', () => {
+    const open = list.hidden;
+    input.focus();
+    show(open);
+  });
 
   let active = -1;
   function highlight(index) {
@@ -2391,6 +2407,7 @@ function installQueryChoices(input, cases) {
   function show(open) {
     list.hidden = !open;
     input.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-expanded', String(open));
     highlight(-1);
   }
   function choose(index) {
@@ -2790,6 +2807,9 @@ if(!workspace){
   optional.append($('#clarOpt'));
   $('details#clarMore').replaceWith(optional);
   $('#chips').remove();
+  $('#q').addEventListener('input', () => {
+    if (ctx && !running) resetAll();
+  });
   $('#h4').firstChild.textContent='Stateful Blackboard';
   $('#n-sel>b').textContent='Knowledge selection';
   $('#n-sel>b').insertAdjacentHTML('afterend','<div id="selectionStats" class="pickStats"></div>');
@@ -3047,7 +3067,7 @@ function resetAll(){
   document.body.classList.remove('viz');
   ctx=null;done3=false;
   $$('.phase').forEach(p=>{p.classList.remove('collapsed');});   /* one-screen layout: nothing to fold away */
-  say(workspace?'Start a discovery query in Knowledge.':'Ready — enter a question, then press Run.');
+  say(workspace?'Start a discovery query in Knowledge.':'Choose a question, then press Run.');
 }
 function phaseOn(n,msg){
   openStage(n);
@@ -3106,6 +3126,7 @@ function lock(v){
   running=v;
   $('#applyBudget').disabled=v;$('#budget').disabled=v;
   $('#run').disabled=v;$('#q').disabled=v;$('#reset').disabled=v;
+  $('#chooseQuestion').disabled=v;
   $('#run').textContent=v?'Running…':(workspace?'Run query':'Run');
 }
 /* ================= phase 3 · workflow planner (live: /api/stage3 · /api/plan/evaluate) ================= */
@@ -4533,7 +4554,7 @@ syncP4Preview();
 async function loadRoles(){try{const r=await window.demoRequest('/api/roles',{});if(r.ok){(await r.json()).forEach(x=>{ROLE_INFO[x.name]=x;});renderStaticRoles();}}catch(e){}}
 loadRoles();
 document.body.classList.add('demo');
-say(workspace?'Start a discovery query in Knowledge.':'Ready — enter a question, then press Run.');
+say(workspace?'Start a discovery query in Knowledge.':'Choose a question, then press Run.');
 document.body.insertAdjacentHTML('beforeend',`<div id="tourRing" hidden></div><dialog id="tourDialog" aria-labelledby="tourHeading" aria-describedby="tourText"><div class="tourTop"><span id="tourStep"></span><button type="button" class="tourSkip">Skip tour</button></div><progress aria-label="Tour progress"></progress><h3 id="tourHeading"></h3><p id="tourText"></p><div class="tourActions"><button type="button" class="wbtn" id="tourBack">Back</button><button type="button" class="wbtn go" id="tourNext">Next</button></div></dialog>`);
 const tour=[
   {phase:1, title:'Knowledge Pre-injection', text:'Query history provides previously verified assets. The data catalog supplies definitions and metadata. The token budget controls how much of this evidence goes into the plan.'},
