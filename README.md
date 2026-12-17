@@ -6,10 +6,10 @@ It retrieves metric definitions and prior decisions, plans searches across BI, l
 
 ## Interactive demo
 
-Both walkthroughs run in your browser using the same synthetic Spring Sale data.
+[Open the interactive demo](https://codiscovery-project.github.io/CoDiscovery/). Select **Choose question** to switch between two questions on the same page. Both use synthetic Spring Sale data.
 
-- [Spring Sale acquisition and retention](https://codiscovery-project.github.io/CoDiscovery/?view=classic&example=spring_sale_performance) — select **Run**, then **Submit workflow**. Follow the team as it traces campaign signups to user activity in the week after the sale.
-- [Spring Sale acquisition lookup](https://codiscovery-project.github.io/CoDiscovery/?view=classic&example=spring_sale_acquisition_lookup) — select **Run** to see how a verified dashboard answers the acquisition question directly.
+- **How did the Spring Sale perform in acquiring new users and retaining them after the sale?** Select **Run**, then **Submit workflow** to trace signups to activity in the following week.
+- **How many new users did the Spring Sale acquire?** Select **Run** to see how a verified dashboard answers the question directly.
 
 ## Demo video
 
